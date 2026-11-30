@@ -6,6 +6,43 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
+test('curated Pulsar Mini correction recalculates beverage EY without changing other brews', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'coffee-pulsar-test-'));
+  try {
+    for (const d of ['scripts', 'catalog', 'raw', 'data']) fs.mkdirSync(path.join(root, d));
+    fs.copyFileSync(fileURLToPath(new URL('./sync.mjs', import.meta.url)), path.join(root, 'scripts/sync.mjs'));
+    const catalogs = {
+      beans: { huakui: { name: 'Ethiopia Guji Hambella Natural' } },
+      brews: { brews: Object.fromEntries([1, 2, 3, 4].map(i => [`session-${i}`, { brewer: 'PulsarMini', roast: 'batch-b', formula: 'beverage' }])) },
+      brewers: { Switch: { formula: 'immersion' }, PulsarMini: { formula: 'beverage' } },
+      gear: {}, roasts: { roasts: { 'batch-b': { bean: 'huakui', label: 'Guji Hambella B', date: '2026-11-15' } } },
+    };
+    for (const [name, data] of Object.entries(catalogs)) fs.writeFileSync(path.join(root, 'catalog', name + '.json'), JSON.stringify(data));
+    [{}, { tds_percent: null }, { beverage_g: null }, { dose_g: 0 }, {}].forEach((extra, i) => {
+      fs.writeFileSync(path.join(root, 'raw', `brew-${i}.json`), JSON.stringify({
+        id: `test-session-${i + 1}`, created_at: `2026-12-01T00:0${i}:00Z`, status: 'complete', brewer: 'Switch',
+        dose_g: 15, water_ml: 210.4, beverage_g: 169.8, tds_percent: 1.59,
+        extraction_percent: 22.70, extraction_formula: 'immersion', ...extra,
+      }));
+    });
+    execFileSync(process.execPath, [path.join(root, 'scripts/sync.mjs')]);
+    const { brews } = JSON.parse(fs.readFileSync(path.join(root, 'data/index.json')));
+    assert.equal(brews[0].ey, 18);
+    assert.equal(brews[0].formula, 'beverage');
+    assert.equal(brews[0].brewer, 'PulsarMini');
+    assert.equal(brews[0].roast, 'batch-b');
+    assert.equal(brews[0].bean, 'huakui');
+    for (const b of brews.slice(1, 4)) assert.equal(b.ey, null);
+    assert.equal(brews[4].ey, 22.70);
+    assert.equal(brews[4].formula, 'immersion');
+    assert.equal(brews[4].brewer, 'Switch');
+    const detail = JSON.parse(fs.readFileSync(path.join(root, 'data/brews', brews[0].slug + '.json')));
+    assert.equal(detail.ey, 18);
+    const row = fs.readFileSync(path.join(root, 'data/brews.csv'), 'utf8').split('\n')[1];
+    assert.deepEqual(row.split(',').slice(11, 14), ['1.59', '18', 'beverage']);
+  } finally { fs.rmSync(root, { recursive: true, force: true }); }
+});
+
 test('finished brews do not require TDS; unfinished sessions stay private', () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'coffee-sync-test-'));
   try {

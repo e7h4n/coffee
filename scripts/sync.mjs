@@ -187,8 +187,13 @@ for (const f of files) {
     grinder: cur.grinder ?? grinderOf(notes), grind: cur.grind ?? grindOf(notes),
     dose: r.dose_g, water: r.water_ml, beverage: cur.beverage === null || sid === 'manual-20261109-darkrider' ? null : r.beverage_g,
     ratio: r.brew_ratio, tds: r.tds_percent ?? null,
-    ey: r.tds_percent == null ? null : r.extraction_percent ?? null,
-    formula: r.extraction_formula || (brewers[brewer]?.formula ?? (['Hoop', 'V60'].includes(brewer) ? 'beverage' : 'immersion')),
+    // Explicit curated beverage corrections must recalculate EY, not reuse
+    // a watch value produced with a different extraction formula.
+    ey: r.tds_percent == null ? null : cur.formula === 'beverage'
+      ? (Number.isFinite(r.tds_percent) && Number.isFinite(r.beverage_g) && r.beverage_g > 0 && Number.isFinite(r.dose_g) && r.dose_g > 0
+        ? Math.round(r.tds_percent * r.beverage_g / r.dose_g * 100) / 100 : null)
+      : r.extraction_percent ?? null,
+    formula: cur.formula ?? (r.extraction_formula || (brewers[brewer]?.formula ?? (['Hoop', 'V60'].includes(brewer) ? 'beverage' : 'immersion'))),
     time: elapsed, valve, peak: trace ? trace.peak : null,
     rating: cur.rating ?? sca.rating ?? null,
     flavor: cur.flavor ?? sca.flavor ?? [], tastes: cur.tastes ?? sca.tastes ?? [], mouthfeel: cur.mouthfeel ?? sca.mouthfeel ?? [],

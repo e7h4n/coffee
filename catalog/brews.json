@@ -1,6 +1,13 @@
 {
  "_doc": "Curated public fields per brew, keyed by the record id without the device prefix. See README for the field contract.",
  "brews": {
+  "cd992cd36fe2e9e4-1": {
+   "brewer": "PulsarMini",
+   "roast": "2026-11-15-huakui-b",
+   "formula": "beverage",
+   "method": "First-stage immersion with the valve closed, followed by second-stage percolation with the valve open.",
+   "correction": "Brewer and roast batch confirmed by the user. Beverage EY recalculated from 1.59% TDS, 169.8 g beverage and 15 g dose; the watch logged Switch and used the immersion formula."
+  },
   "96265b3376ec6b86-2": {
    "bean": "yaye-arbegona",
    "note": "Very sour on entry."
