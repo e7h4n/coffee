@@ -1,6 +1,12 @@
 {
  "_doc": "Curated public fields per brew, keyed by the record id without the device prefix. See README for the field contract.",
  "brews": {
+  "cd992cd36fe2e9e4-2": {
+   "bean": "huila-decaf",
+   "brewer": "Switch",
+   "grinder": "C40",
+   "grind": "24"
+  },
   "cd992cd36fe2e9e4-1": {
    "rating": "disliked",
    "note": "Too sour; not enjoyable.",
