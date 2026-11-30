@@ -2,6 +2,9 @@
  "_doc": "Curated public fields per brew, keyed by the record id without the device prefix. See README for the field contract.",
  "brews": {
   "cd992cd36fe2e9e4-2": {
+   "rating": "ok",
+   "mouthfeel": ["Light body"],
+   "note": "Clean acidity without astringency; slightly watery, not sweet, with no perceived tea-like, chocolate, nutty or floral notes. Described as leaning toward the upper-left; overall, just OK.",
    "bean": "huila-decaf",
    "brewer": "SwitchAlpha",
    "grinder": "C40",

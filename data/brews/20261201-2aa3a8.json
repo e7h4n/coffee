@@ -39,11 +39,13 @@
   "time": 207,
   "valve": null,
   "peak": null,
-  "rating": null,
+  "rating": "ok",
   "flavor": [],
   "tastes": [],
-  "mouthfeel": [],
-  "note": null,
+  "mouthfeel": [
+    "Light body"
+  ],
+  "note": "Clean acidity without astringency; slightly watery, not sweet, with no perceived tea-like, chocolate, nutty or floral notes. Described as leaning toward the upper-left; overall, just OK.",
   "method": null,
   "correction": null,
   "hasTrace": true,
