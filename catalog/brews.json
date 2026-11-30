@@ -2,6 +2,8 @@
  "_doc": "Curated public fields per brew, keyed by the record id without the device prefix. See README for the field contract.",
  "brews": {
   "cd992cd36fe2e9e4-1": {
+   "grinder": "C40",
+   "grind": "24",
    "brewer": "PulsarMini",
    "roast": "2026-11-15-huakui-b",
    "formula": "beverage",
