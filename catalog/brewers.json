@@ -11,6 +11,14 @@
     "imageCredit": "Hario",
     "imageSource": "https://www.hario.co.uk/products/hario-switch-match-neo-dripper-set-transparent"
   },
+  "SwitchAlpha": {
+    "name": "Hario Alpha Switch",
+    "maker": "Hario",
+    "type": "One-piece immersion dripper with a valve",
+    "formula": "immersion",
+    "method": "Close the valve to steep, then open it to drain.",
+    "notes": "Identified by the user as the one-piece Alpha Switch; kept separate from the V60 Neo Switch."
+  },
   "Hoop": {
     "name": "Ceado Hoop",
     "maker": "Ceado",
