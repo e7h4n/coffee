@@ -56,7 +56,7 @@ The site has a page for every coffee (`#/beans`) and every brewer (`#/brewers`),
 
 ### Bean artwork and tasting-note attribution
 
-Every bean has a self-contained, editable SVG at `web/img/beans/<bean-id>.svg`, displayed on its card and detail page. Run `npm run bean-art` to regenerate from `catalog/beans.json` and the design briefs in `catalog/bean-art.json`; `npm test` checks determinism, local references and public metadata consistency. The SVGs use local serif/sans font stacks, not remote font services.
+Every bean has a self-contained, editable 960 × 960 square SVG at `web/img/beans/<bean-id>.svg`, displayed at 1:1 on its card and detail page. Artwork keeps the coffee identity, verified roaster and supplier flavour descriptors without house/collection labels or explanatory captions; Esmeralda retains the SEY sleeve's upper-right curve. Run `npm run bean-art` to regenerate from `catalog/beans.json` and the design briefs in `catalog/bean-art.json`; `npm test` checks determinism, local references and public metadata consistency. The SVGs use local serif/sans font stacks, not remote font services.
 
 Commercial artwork is an original editorial adaptation, not a product photograph or an exact brand-font reproduction. SEY El Tambo, Yaye and Huila use colours and serif/letter-spaced sans hierarchy verified from the supplied coffee-card photos. Esmeralda uses the black-and-ivory curved sleeve in the supplied Lino 6HC retailer image. Saint Frank and Captain George reference the supplied bags. AOKKA and the unidentified Gesha Village roaster use original catalogue artwork rather than invented packaging. Home roasts share a fixed typographic/contour-line system with stable per-bean colours.
 

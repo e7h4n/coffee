@@ -16,7 +16,9 @@ test('every bean has deterministic, self-contained SVG artwork and consistent pu
     assert.deepEqual(publicBeans[id], b);
     assert.equal(b.image, `img/beans/${id}.svg`);
     const svg = read('web/' + b.image);
-    assert.match(svg, /viewBox="0 0 960 600"/);
+    assert.match(svg, /width="960" height="960" viewBox="0 0 960 960"/);
+    assert.doesNotMatch(svg, /DAILY BREW|COLLECTION|ROASTER \/ BAG NOTES|GREEN-COFFEE NOTES|ORIGIN &amp; PROCESS|Original catalogue artwork/i);
+    if (id === 'esmeralda') assert.match(svg, /M700 0H960V340Q870 65 700 0/);
     assert.match(svg, /aria-labelledby="title desc"/);
     assert.match(svg, /<title id="title">/);
     assert.doesNotMatch(svg.replace('xmlns="http://www.w3.org/2000/svg"', ''), /<script|<foreignObject|<image|https?:\/\/|onload=|<animate/i);
