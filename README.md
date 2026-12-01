@@ -62,6 +62,10 @@ Commercial artwork is an original editorial adaptation, not a product photograph
 
 `bagNotes` are supplier descriptors, never an assertion that every brewed cup has those flavours. `roasterNotes` holds a verified descriptive excerpt; `bagNotesSource` distinguishes a photographed roaster card from retailer copy. El Tambo's photographed end-of-season card confirms Lychee, Oolong and Mango. Brew ratings, perceived flavours and comparisons remain attached to individual cups. Unknown roaster identities, dates and notes are not fabricated.
 
+### Page hierarchy
+
+Pages avoid subtitles, tutorial paragraphs and repeated metadata. Bean artwork is the visible identity on the catalogue and bean detail pages; semantic headings remain available to assistive technology and become visible if an image fails. Keep model names for ordinary equipment photos. Measurement labels, units, dates, tasting and navigation remain visible. Supplier notes, full provenance, technical specifications and repeated roast marks are available in closed disclosures; image credits and chart methodology are consolidated in the footer. These UI changes do not alter records or calculations.
+
 ## Curation fields
 
 `catalog/brews.json` is keyed by the record id without its device prefix (`<random>-<seq>`, or the full `manual-…` id). Every field is optional:

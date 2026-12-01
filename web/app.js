@@ -471,11 +471,11 @@
     return h('div', { class: 'legend' }, [k('Switch', 'Switch'), k('Hoop', 'Hoop'), k('V60', 'V60'),
       noZone ? null : h('span', { class: 'key' }, [h('span', { class: 'zone-key' }), 'SCA ideal zone: 18 to 22% EY, 1.15 to 1.35% TDS'])]);
   }
-  function goldCupCard(title, note) {
+  function goldCupCard(title, showSelection) {
     var box = h('div', {});
     var card = h('section', { class: 'card' }, [
-      h('div', { class: 'card-h' }, [h('h2', { text: title }), h('span', { class: 'muted', style: 'font-size:12px', text: 'TDS %' })]),
-      h('div', { class: 'card-b' }, [box, shapeLegend(), note ? h('p', { class: 'card-note', text: note }) : null])
+      h('div', { class: 'card-h' }, [h('h2', { text: title })]),
+      h('div', { class: 'card-b' }, [box, shapeLegend(), showSelection === false ? null : legendKeys([{ color: 'var(--s1)', name: 'Selected' }, { color: 'var(--deemph)', name: 'Others' }])])
     ]);
     return { card: card, box: box };
   }
@@ -522,14 +522,9 @@
         h('div', { class: 'card-b' }, kids)
       ]);
     }
-    var gcCard = fold('Brewing control chart', h('span', { class: 'muted', style: 'font-size:12px', text: 'TDS %' }), [h('div', { id: 'goldcup' }), shapeLegend(),
-      h('p', { class: 'card-note', text: 'Blue marks the brews that match the filters. Switch brews use the immersion formula for extraction yield; Hoop and V60 use the beverage formula. Click a point to open the brew.' })]);
+    var gcCard = fold('Brewing control chart', null, [h('div', { id: 'goldcup' }), shapeLegend(), legendKeys([{ color: 'var(--s1)', name: 'Selected' }, { color: 'var(--deemph)', name: 'Others' }])]);
     gcCard.addEventListener('toggle', function () { if (gcCard.open) updateHome(); });
-    var legendCard = fold('Reading a brew card', null, [
-      legendKeys([{ color: 'var(--s1)', name: 'Water poured' }, { color: 'var(--s2)', name: 'Beverage out (two scales)' }, { color: 'var(--s3)', name: 'Slurry temperature' }]),
-      h('p', { class: 'card-note', text: 'Every brew uses the same axes: 0:00 to 5:00, 0 to 300 g, 60 to 100 °C. The vertical line is the valve opening. Brews before Nov 10 only have final numbers, no curves.' }),
-      h('p', { class: 'card-note', text: 'Tasting descriptors follow the SCA Coffee Taster’s Flavor Wheel and the SCA Cupping Value Assessment (main tastes, mouthfeel).' })
-    ]);
+    var legendCard = legendKeys([{ color: 'var(--s1)', name: 'Water' }, { color: 'var(--s2)', name: 'Beverage' }, { color: 'var(--s3)', name: 'Temperature' }]);
     layout.appendChild(h('div', { id: 'list' }));
     layout.appendChild(h('aside', { class: 'side' }, [gcCard, legendCard]));
     app.appendChild(layout);
@@ -730,10 +725,7 @@
   // ---------- DETAIL ----------
   function brewChart(container, b, tr) {
     if (!tr) {
-      container.replaceChildren(h('div', { class: 'empty', style: 'padding:36px 16px' }, [
-        h('div', { text: 'No curve for this brew' }),
-        h('div', { class: 'muted', style: 'font-size:12px;margin-top:4px', text: b.manual ? 'The watch failed to upload this brew, so it was entered by hand from a photo of the screen.' : 'Firmware before Nov 10 only saved the final numbers.' })
-      ]));
+      container.replaceChildren(h('div', { class: 'empty', style: 'padding:36px 16px', text: 'No curve recorded.' }));
       return;
     }
     var ws = [{ ts: tr.t, vs: tr.w, color: 'var(--s1)', name: 'Water poured', endName: 'poured' }];
@@ -771,17 +763,17 @@
     ]));
     var slot = selSlot(b.slug);
     app.appendChild(h('div', { class: 'detail-head' }, [
-      h('div', {}, [h('div', { class: 'when', text: dayLabel(b.date, true) + ' · cup ' + b.cup }), h('h1', { text: beanName(b) }), metaTags(b)]),
+      h('div', {}, [h('div', { class: 'when', text: dayLabel(b.date, true) + ' · cup ' + b.cup }), h('h1', { text: beanName(b) })]),
       h('button', { type: 'button', class: 'primary-btn' + (slot ? ' on' : ''), text: slot ? 'Selected for comparison ✓' : 'Add to comparison', onclick: function () { if (toggleSel(b.slug)) renderBrew(route); } })
     ]));
     function tile(l, v, u, sub) { return h('div', { class: 'card tile' }, [h('div', { class: 'l', text: l }), h('div', { class: 'v' }, [v, u ? h('small', { text: u }) : null]), sub ? h('div', { class: 's', text: sub }) : null]); }
     app.appendChild(h('div', { class: 'tiles' }, [
       tile('TDS', fmt(b.tds, 2), '%'),
-      tile('Extraction yield', fmt(b.ey, 1), '%', b.formula === 'immersion' ? 'Immersion formula' : 'Beverage formula'),
-      tile('Brew ratio', fmtRatio(b.ratio), '', fmt(b.dose, 1) + ' g coffee · ' + fmt(b.water, 0) + ' g water'),
+      tile('Extraction yield', fmt(b.ey, 1), '%'),
+      tile('Brew ratio', fmtRatio(b.ratio)),
       tile('Brew time', fmtTime(b.time), '', b.valve ? 'Valve at ' + fmtTime(b.valve) : null),
       tile('Beverage', fmt(b.beverage, 0), b.beverage != null ? 'g' : ''),
-      tile('Peak slurry', fmt(b.peak, 1), b.peak != null ? '°C' : '', b.peak != null ? 'Probe reading' : 'No probe curve')
+      tile('Peak slurry', fmt(b.peak, 1), b.peak != null ? '°C' : '')
     ]));
     var grid = h('div', { class: 'detail-grid' });
     var chartBox = h('div', { style: 'min-height:200px' });
@@ -799,7 +791,7 @@
       if (b.hasTrace && !tr) return;
       if (viewMode === 'table' && tr) chartBox.replaceChildren(traceTable(b, tr)); else brewChart(chartBox, b, tr);
     }
-    var gcc = goldCupCard('Brewing control chart', 'Blue is this brew; gray is every other brew.');
+    var gcc = goldCupCard('Brewing control chart');
     grid.appendChild(gcc.card);
     app.appendChild(grid);
     drawView();
@@ -825,12 +817,11 @@
         b.manual ? h('div', { class: 'callout', text: 'Entered by hand from a photo of the watch screen; the watch failed to upload this brew.' }) : null
       ])]),
       h('section', { class: 'card' }, [h('div', { class: 'card-h' }, [h('h3', { text: 'Bean and roast' }), bean ? h('a', { class: 'inline-link', href: '#/beans/' + b.bean, text: 'Bean page →' }) : null]), h('div', { class: 'card-b' }, [
-        bean ? kv([['Coffee', bean.full], ['Origin', bean.origin], ['Process', bean.process], ['Source', bean.source + (bean.roaster ? ', ' + bean.roaster : '')], ['Batch', b.batch], ['Roasted', b.roastDate ? dayLabel(b.roastDate) : null], ['Rest', b.rest != null ? plural(b.rest, 'day') : null]])
+        bean ? kv([['Source', bean.source + (bean.roaster ? ', ' + bean.roaster : '')], ['Batch', b.batch], ['Roasted', b.roastDate ? dayLabel(b.roastDate) : null], ['Rest', b.rest != null ? plural(b.rest, 'day') : null]])
           : h('p', { class: 'muted', text: 'The bean for this brew was not recorded.' }),
         b.roast && BY_ROAST[b.roast] ? h('a', { class: 'ghost-btn', style: 'display:inline-block;margin-top:10px', href: '#/roasts/' + b.roast, text: 'Roast batch: ' + BY_ROAST[b.roast].label + ' →' }) : null
       ])]),
       h('section', { class: 'card' }, [h('div', { class: 'card-h' }, [h('h3', { text: 'Data' })]), h('div', { class: 'card-b' }, [
-        h('p', { class: 'secondary', style: 'margin-top:6px', text: 'The normalized record and the full 10 Hz curve are plain files in the repository.' }),
         h('div', { style: 'display:flex;gap:8px;margin-top:10px;flex-wrap:wrap' }, [
           h('a', { class: 'ghost-btn', href: 'data/brews/' + b.slug + '.json', download: b.slug + '.json', text: 'Record JSON' }),
           b.hasTrace ? h('a', { class: 'ghost-btn', href: csvHref, download: b.slug + '.csv', text: '10 Hz curve CSV' }) : null
@@ -859,7 +850,6 @@
       keys.appendChild(h('span', { class: 'cmp-key' }, [
         h('span', { class: 'sw-line', style: 'background:' + slotVar(it.slot) }),
         h('a', { href: '#/b/' + it.b.slug }, [h('strong', { text: brewShort(it.b) }), ' ' + beanName(it.b)]),
-        h('span', { class: 'muted', text: it.b.brewer }),
         h('button', { type: 'button', 'aria-label': 'Remove', text: '×', onclick: function () {
           sel = items.filter(function (x) { return x !== it; }).map(function (x) { return { slug: x.b.slug, slot: x.slot }; }); saveSel();
           location.hash = sel.length ? compareHref(sel) : '#/';
@@ -881,7 +871,7 @@
       controls.replaceChildren(segCtl('View', 'view', [['overlay', 'Overlay'], ['sbs', 'Side by side']]), cmpState.view === 'overlay' ? segCtl('Align', 'align', [['start', 'Pour start'], ['valve', 'Valve open']]) : null);
       body.replaceChildren();
       var grid = h('div', { class: 'cmp-grid' }), left = h('div', {});
-      var gcc = goldCupCard('Brewing control chart', null);
+      var gcc = goldCupCard('Brewing control chart', false);
       grid.appendChild(left); grid.appendChild(gcc.card); body.appendChild(grid);
       var withTrace = items.filter(function (it) { return it.tr; }), noTrace = items.filter(function (it) { return !it.tr; });
       var names = function (arr) { return arr.map(function (it) { return brewShort(it.b); }).join(', '); };
@@ -893,7 +883,7 @@
           if (nv.length) notes.push(names(nv) + ' has no recorded valve time, so it is left out when aligning on the valve.');
         }
         if (noTrace.length) notes.push(names(noTrace) + ' has no curve and only appears in the table below.');
-        var cb = h('div', { class: 'card-b' }, [legendKeys(items.map(function (it) { return { color: slotVar(it.slot), name: brewShort(it.b) + ' ' + beanName(it.b) }; })), chartBox]);
+        var cb = h('div', { class: 'card-b' }, [legendKeys(items.map(function (it) { return { color: slotVar(it.slot), name: brewShort(it.b) }; })), chartBox]);
         notes.forEach(function (n) { cb.appendChild(h('p', { class: 'card-note', text: n })); });
         left.appendChild(h('section', { class: 'card' }, [h('div', { class: 'card-h' }, [h('h2', { text: 'Brew curves' }), h('span', { class: 'muted', style: 'font-size:12px', text: cmpState.align === 'valve' ? 'Time from valve opening' : 'Time from pour start' })]), cb]));
         if (use.length) {
@@ -918,16 +908,15 @@
           timeChart(chartBox, { xDom: [lo, hi], xZeroLabel: cmpState.align === 'valve' ? 'valve' : null, panels: panels, markers: cmpState.align === 'valve' ? [{ t: 0 }] : [] });
         }
       } else {
-        left.appendChild(h('div', { style: 'margin-bottom:10px' }, [legendKeys([{ color: 'var(--s1)', name: 'Water poured' }, { color: 'var(--s2)', name: 'Beverage out' }, { color: 'var(--s3)', name: 'Slurry temperature' }]),
-          h('p', { class: 'card-note', text: 'Every panel uses identical axes. Line colors show the measurement here; the bar before each title is the brew’s comparison color.' })]));
+        left.appendChild(h('div', { style: 'margin-bottom:10px' }, [legendKeys([{ color: 'var(--s1)', name: 'Water poured' }, { color: 'var(--s2)', name: 'Beverage out' }, { color: 'var(--s3)', name: 'Slurry temperature' }])]));
         var sbs = h('div', { class: 'side-by-side', style: 'grid-template-columns:repeat(' + Math.min(items.length, 2) + ',minmax(0,1fr))' });
         left.appendChild(sbs);
         var xmax = Math.max(X_MAX, Math.ceil(Math.max.apply(null, items.map(function (q) { return q.b.time || 0; })) / 60) * 60);
         items.forEach(function (it) {
           var box = h('div', {});
           sbs.appendChild(h('section', { class: 'card sbs-col' }, [
-            h('div', { class: 'card-h' }, [h('h3', {}, [h('span', { class: 'sw-line', style: 'background:' + slotVar(it.slot) + ';margin-right:8px;vertical-align:middle' }), brewShort(it.b) + ' ' + beanName(it.b)]), ratingEl(it.b.rating)]),
-            h('div', { class: 'card-b' }, [h('div', { class: 'stats', style: 'margin-bottom:6px' }, [stat('Ratio', fmtRatio(it.b.ratio)), stat('TDS', fmt(it.b.tds, 2), '%'), stat('Yield', fmt(it.b.ey, 1), '%'), stat('Time', fmtTime(it.b.time))]), box])
+            h('div', { class: 'card-h' }, [h('h3', {}, [h('span', { class: 'sw-line', style: 'background:' + slotVar(it.slot) + ';margin-right:8px;vertical-align:middle' }), brewShort(it.b)]), ratingEl(it.b.rating)]),
+            h('div', { class: 'card-b' }, [box])
           ]));
           requestAnimationFrame(function () {
             if (!it.tr) { brewChart(box, it.b, null); return; }
@@ -1024,6 +1013,9 @@
   }
   function card(title, kids, aside) {
     return h('section', { class: 'card' }, [h('div', { class: 'card-h' }, [h('h2', { text: title }), aside || null]), h('div', { class: 'card-b' }, kids)]);
+  }
+  function disclosure(title, kids) {
+    return h('details', { class: 'card fold' }, [h('summary', { class: 'card-h' }, [h('span', { class: 'disclosure-title', text: title })]), h('div', { class: 'card-b' }, kids)]);
   }
   function brewTable(list, col) {
     var tb = h('tbody');
@@ -1127,12 +1119,20 @@
   function brewerBrews(code) { return BREWS.filter(function (b) { return b.brewer === code; }); }
 
   // ---------- BEANS ----------
+  function beanArtwork(bn, className, lazy) {
+    return h('img', { class: className, src: bn.image, alt: '', 'aria-hidden': 'true', loading: lazy ? 'lazy' : null, width: '960', height: '960', onerror: function (event) {
+      var img = event.currentTarget, parent = img.closest('.bean-card, .bean-identity');
+      var heading = parent && parent.querySelector('h1, h3');
+      if (heading) heading.classList.remove('sr-only');
+      var figure = img.closest('.bean-hero');
+      if (figure) figure.remove(); else img.remove();
+    } });
+  }
   function renderBeans() {
     var app = document.getElementById('app'); app.replaceChildren();
     document.title = 'Beans · Daily Brew Log';
     var ids = Object.keys(BEANS);
-    var home = ids.filter(function (id) { return BEANS[id].source === 'Home roast'; }).length;
-    app.appendChild(h('div', { class: 'page-head' }, [h('h1', { text: 'Beans' }), h('p', { text: plural(ids.length, 'coffee') + ' · ' + home + ' home roasted · newest brew first' })]));
+    app.appendChild(h('div', { class: 'page-head' }, [h('h1', { text: 'Beans' })]));
     [['Home roast', 'Home roast'], ['Commercial', 'Commercial'], ['Blends', 'Blend']].forEach(function (grp) {
       var list = ids.filter(function (id) { return BEANS[id].source === grp[1]; }).map(function (id) { return { id: id, st: brewStats(beanBrews(id)) }; })
         .sort(function (a, b) { return (b.st.last || '').localeCompare(a.st.last || ''); });
@@ -1140,13 +1140,10 @@
       app.appendChild(h('div', { class: 'section-h', text: grp[0] }));
       app.appendChild(h('div', { class: 'cat-grid' }, list.map(function (it) {
         var bn = BEANS[it.id], st = it.st;
-        var sub = [bn.origin, bn.process, bn.roaster || bn.source].filter(function (v, i, a) { return v && a.indexOf(v) === i; }).join(' · ');
-        return h('a', { class: 'card cat-card bean-card', href: '#/beans/' + it.id }, [
-          bn.image ? h('img', { class: 'bean-art', src: bn.image, alt: bn.name, loading: 'lazy', width: '960', height: '960' }) : null,
-          h('div', { class: 'cat-top' }, [h('h3', { text: bn.name }), h('span', { class: 'muted', style: 'font-size:12px', text: plural(st.n, 'brew') })]),
-          h('div', { class: 'cat-sub', text: sub }),
-          h('div', { class: 'stats' }, [stat('Median yield', fmt(st.ey, 1), '%'), stat('Median TDS', fmt(st.tds, 2), '%'), stat('Liked', st.rated ? st.liked + '/' + st.rated : '-'), stat('Last brewed', st.last ? shortDay(st.last) : '-')]),
-          bn.bagNotes && bn.bagNotes.length ? h('div', { class: 'bean-notes' }, [h('div', { class: 'bean-notes-label', text: bn.source === 'Home roast' ? 'Green-coffee notes' : 'Roaster / bag notes' }), h('div', { class: 'chips-d' }, bn.bagNotes.map(function (n) { return h('span', { class: 'chip-d', text: n }); }))]) : null
+        return h('a', { class: 'card cat-card bean-card', href: '#/beans/' + it.id, 'aria-label': bn.name }, [
+          bn.image ? beanArtwork(bn, 'bean-art', true) : null,
+          h('h3', { class: bn.image ? 'sr-only' : '', text: bn.name }),
+          h('div', { class: 'stats' }, [stat('Brews', String(st.n)), stat('Median yield', fmt(st.ey, 1), '%'), stat('Median TDS', fmt(st.tds, 2), '%'), stat('Liked', st.rated ? st.liked + '/' + st.rated : '-'), stat('Last brewed', st.last ? shortDay(st.last) : '-')])
         ]);
       })));
     });
@@ -1160,9 +1157,8 @@
     if (!bn) { app.appendChild(h('div', { class: 'card empty', text: 'Bean not found.' })); return; }
     document.title = bn.name + ' · Daily Brew Log';
     var list = beanBrews(id), st = brewStats(list);
-    var tags = [bn.origin, bn.process, bn.roastLevel ? bn.roastLevel + ' roast' : null, bn.source, bn.roaster].filter(Boolean);
     app.appendChild(h('div', { class: 'detail-head' }, [
-      h('div', { class: 'bean-identity' }, [bn.image ? h('figure', { class: 'bean-hero' }, [h('img', { src: bn.image, alt: bn.name, width: '960', height: '960' })]) : null, h('div', {}, [h('div', { class: 'when', text: 'Bean' }), h('h1', { text: bn.name }), h('div', { class: 'meta' }, tags.map(function (t) { return h('span', { class: 'tag', text: t }); }))])]),
+      h('div', { class: 'bean-identity' }, [bn.image ? h('figure', { class: 'bean-hero' }, [beanArtwork(bn, null, false)]) : null, h('h1', { class: bn.image ? 'sr-only' : '', text: bn.name })]),
       list.length ? h('a', { class: 'ghost-btn', href: '#/?bean=' + id, text: 'Show in brew list' }) : null
     ]));
     app.appendChild(h('div', { class: 'tiles' }, [
@@ -1173,15 +1169,12 @@
       tile('First brewed', st.first ? shortDay(st.first) : '-'),
       tile('Last brewed', st.last ? shortDay(st.last) : '-')
     ]));
-    var about = card('About', [kv([['Coffee', bn.full], ['Origin', bn.origin], ['Region', bn.region], ['Farm', bn.farm], ['Producer', bn.producer], ['Altitude', bn.altitude],
+    var about = disclosure('Details', [kv([['Coffee', bn.full], ['Source', bn.source], ['Origin', bn.origin], ['Region', bn.region], ['Farm', bn.farm], ['Producer', bn.producer], ['Altitude', bn.altitude],
       ['Variety', bn.variety], ['Grade', bn.grade], ['Process', bn.process + (bn.processNote && bn.processNote !== bn.process ? ' (' + bn.processNote + ')' : '')], ['Harvest', bn.harvest],
-      ['Roast', bn.roastLevel], ['Roaster', bn.roaster], ['Roasted', bn.roastDate ? dayLabel(bn.roastDate) + ', ' + bn.roastDate.slice(0, 4) : bn.roastNote],
-      ['Bag notes', bn.bagNotes ? bn.bagNotes.join(', ') : null]]), bn.note ? h('p', { class: 'card-note', text: bn.note }) : null]);
-    if (bn.bagNotes && bn.bagNotes.length) app.appendChild(card(bn.source === 'Home roast' ? 'Green-coffee tasting notes' : bn.bagNotesSource && bn.bagNotesSource.indexOf('Retailer') === 0 ? 'Retailer tasting notes' : 'Roaster / bag tasting notes', [
-      h('div', { class: 'chips-d' }, bn.bagNotes.map(function (n) { return h('span', { class: 'chip-d', text: n }); })),
-      bn.roasterNotes ? h('p', { class: 'card-note', text: bn.roasterNotes }) : null,
-      bn.bagNotesSource ? h('p', { class: 'card-note', text: 'Source: ' + bn.bagNotesSource }) : null,
-      h('p', { class: 'card-note', text: 'These describe the coffee as supplied, not the flavour of every brew. Your own tasting notes are recorded with each cup.' })
+      ['Roast', bn.roastLevel], ['Roaster', bn.roaster], ['Roasted', bn.roastDate ? dayLabel(bn.roastDate) + ', ' + bn.roastDate.slice(0, 4) : bn.roastNote]]), bn.note ? h('p', { class: 'card-note', text: bn.note }) : null]);
+    if (bn.bagNotes && bn.bagNotes.length) app.appendChild(disclosure(bn.source === 'Home roast' ? 'Green-coffee notes' : bn.bagNotesSource && bn.bagNotesSource.indexOf('Retailer') === 0 ? 'Retailer notes' : 'Roaster notes', [
+      bn.roasterNotes ? h('p', { text: bn.roasterNotes }) : h('p', { text: bn.bagNotes.join(' · ') }),
+      bn.bagNotesSource ? h('p', { class: 'card-note', text: bn.bagNotesSource }) : null
     ]));
     var left = h('div', { class: 'stack' }, [about]);
     var beanRoasts = ROASTS.filter(function (r) { return r.bean === id; });
@@ -1209,13 +1202,12 @@
       roastOverlay(left, id);
     }
     var chips = descriptorCounts(list);
-    left.appendChild(card('Tasting across brews', [chips.length ? h('div', { class: 'chips-d' }, chips) : h('p', { class: 'muted', text: 'No SCA descriptors recorded for this bean yet.' }),
-      h('p', { class: 'card-note', text: 'How often each SCA flavor wheel term, main taste and mouthfeel term appears across the brews of this bean.' })]));
-    var gcc = goldCupCard('Brewing control chart', 'Blue marks brews of this bean.');
+    if (chips.length) left.appendChild(card('Tasting across brews', [h('div', { class: 'chips-d' }, chips)]));
+    var gcc = goldCupCard('Brewing control chart');
     var restBox = h('div', {});
     var right = h('div', { class: 'stack' }, [gcc.card]);
     var withRest = list.filter(function (b) { return b.rest != null && b.ey != null; });
-    if (withRest.length >= 2) right.appendChild(card('Yield by days off roast', [restBox, shapeLegend(true), h('p', { class: 'card-note', text: 'The shaded band is the SCA 18 to 22% yield range.' })]));
+    if (withRest.length >= 2) right.appendChild(card('Yield by days off roast', [restBox, shapeLegend(true)]));
     app.appendChild(h('div', { class: 'two-col' }, [left, right]));
     app.appendChild(h('div', { style: 'margin-top:16px' }, [card('Brews', [list.length ? brewTable(list, 'brewer') : h('p', { class: 'muted', text: 'No brews yet.' })])]));
     goldCup(gcc.box, { height: 250, style: function (b) { return b.bean === id ? { color: 'var(--s1)', on: true } : { color: 'var(--deemph)', on: false }; }, onClick: function (b) { location.hash = '#/b/' + b.slug; } });
@@ -1227,23 +1219,20 @@
     var app = document.getElementById('app'); app.replaceChildren();
     document.title = 'Brewers · Daily Brew Log';
     var codes = Object.keys(BREWERS).map(function (c) { return { c: c, st: brewStats(brewerBrews(c)) }; }).sort(function (a, b) { return b.st.n - a.st.n; });
-    app.appendChild(h('div', { class: 'page-head' }, [h('h1', { text: 'Brewers' }), h('p', { text: plural(codes.length, 'brewer') + ' · ' + plural(BREWS.length, 'brew') })]));
+    app.appendChild(h('div', { class: 'page-head' }, [h('h1', { text: 'Brewers' })]));
     app.appendChild(h('div', { class: 'cat-grid' }, codes.map(function (it) {
       var br = BREWERS[it.c], st = it.st;
       return h('a', { class: 'card cat-card', href: '#/brewers/' + it.c }, [
         br.image ? h('div', { class: 'gear-img small' }, [h('img', { src: br.image, alt: br.name, loading: 'lazy' })]) : null,
         h('div', { class: 'cat-top' }, [h('h3', { text: br.name }), h('span', { class: 'muted', style: 'font-size:12px', text: plural(st.n, 'brew') })]),
-        h('div', { class: 'cat-sub', text: [br.type, br.material].filter(Boolean).join(' · ') }),
-        h('div', { class: 'stats' }, [stat('Median yield', fmt(st.ey, 1), '%'), stat('Median TDS', fmt(st.tds, 2), '%'), stat('Median time', fmtTime(st.time)), stat('Peak slurry', fmt(st.peak, 1), st.peak != null ? '°C' : '')]),
-        h('div', { class: 'cat-sub muted', text: br.formula === 'immersion' ? 'Immersion formula for extraction yield' : 'Beverage formula for extraction yield' })
+        h('div', { class: 'stats' }, [stat('Median yield', fmt(st.ey, 1), '%'), stat('Median TDS', fmt(st.tds, 2), '%'), stat('Median time', fmtTime(st.time)), stat('Peak slurry', fmt(st.peak, 1), st.peak != null ? '°C' : '')])
       ]);
     })));
     var withCurves = codes.filter(function (it) { return brewerBrews(it.c).some(function (b) { return b.thumb; }); });
     if (withCurves.length) {
       var box = h('div', {});
       app.appendChild(h('div', { style: 'margin-top:16px' }, [card('Median slurry temperature by brewer', [
-        legendKeys(withCurves.map(function (it, i) { return { color: slotVar(i + 1), name: BREWERS[it.c].name + ' (' + plural(brewerBrews(it.c).filter(function (b) { return b.thumb; }).length, 'curve') + ')' }; })), box,
-        h('p', { class: 'card-note', text: 'Median probe reading across every brew with a curve, from the first pour. Brewers without curves are not shown.' })])]));
+        legendKeys(withCurves.map(function (it, i) { return { color: slotVar(i + 1), name: BREWERS[it.c].name }; })), box])]));
       var series = withCurves.map(function (it, i) {
         var m = medianCurve(brewerBrews(it.c), 'p');
         return { ts: m.ts, vs: m.vs, color: slotVar(i + 1), name: BREWERS[it.c].name, endName: it.c };
@@ -1259,8 +1248,8 @@
     document.title = br.name + ' · Daily Brew Log';
     var list = brewerBrews(code), st = brewStats(list);
     app.appendChild(h('div', { class: 'detail-head' }, [
-      br.image ? h('figure', { class: 'head-img' }, [h('img', { src: br.image, alt: br.name }), br.imageCredit ? h('figcaption', {}, [h('a', { href: br.imageSource, target: '_blank', rel: 'noopener', text: 'Photo: ' + br.imageCredit })]) : null]) : null,
-      h('div', { style: 'flex:1;min-width:0' }, [h('div', { class: 'when', text: 'Brewer' }), h('h1', { text: br.name }), h('div', { class: 'meta' }, [br.maker, br.material, br.formula === 'immersion' ? 'Immersion formula' : 'Beverage formula'].filter(Boolean).map(function (t) { return h('span', { class: 'tag', text: t }); }))]),
+      br.image ? h('figure', { class: 'head-img' }, [h('img', { src: br.image, alt: br.name })]) : null,
+      h('div', { style: 'flex:1;min-width:0' }, [h('h1', { text: br.name })]),
       list.length ? h('a', { class: 'ghost-btn', href: '#/?brewer=' + code, text: 'Show in brew list' }) : null
     ]));
     app.appendChild(h('div', { class: 'tiles' }, [
@@ -1269,17 +1258,16 @@
       tile('Median yield', fmt(st.ey, 1), st.ey != null ? '%' : ''),
       tile('Median TDS', fmt(st.tds, 2), st.tds != null ? '%' : ''),
       tile('Median time', fmtTime(st.time)),
-      tile('Peak slurry', fmt(st.peak, 1), st.peak != null ? '°C' : '', st.peak != null ? 'Median of probe peaks' : 'No probe curves')
+      tile('Peak slurry', fmt(st.peak, 1), st.peak != null ? '°C' : '')
     ]));
     var chartBox = h('div', {});
     var withT = list.filter(function (b) { return b.thumb; }).length;
     var left = h('div', { class: 'stack' }, [
-      card('Every brew, overlaid', [withT ? legendKeys([{ color: 'var(--deemph)', name: 'Each brew' }, { color: 'var(--s1)', name: 'Median' }]) : null, chartBox,
-        withT ? h('p', { class: 'card-note', text: plural(withT, 'brew') + ' with curves, on the same axes as every brew card.' }) : null]),
-      card('About', [kv([['Maker', br.maker], ['Type', br.type], ['Material', br.material], ['Method', br.method],
+      card('Brew curves', [withT ? legendKeys([{ color: 'var(--deemph)', name: 'Each brew' }, { color: 'var(--s1)', name: 'Median' }]) : null, chartBox]),
+      disclosure('Details', [kv([['Curves', withT], ['Maker', br.maker], ['Type', br.type], ['Material', br.material], ['Method', br.method],
         ['Yield', br.formula === 'immersion' ? 'Immersion formula: TDS / (1 - TDS) × water / dose' : 'Beverage formula: TDS × beverage / dose'], ['Notes', br.notes]])])
     ]);
-    var gcc = goldCupCard('Brewing control chart', 'Blue marks brews made with this brewer.');
+    var gcc = goldCupCard('Brewing control chart');
     var counts = {};
     list.forEach(function (b) { var k = b.bean || '__none'; counts[k] = (counts[k] || 0) + 1; });
     var beanList = h('div', { class: 'chips-d' }, Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; }).map(function (k) {
@@ -1302,20 +1290,17 @@
     return { n: list.length, label: label, first: list.length ? list[0].date : null, last: list.length ? list[list.length - 1].date : null };
   }
   function gearImage(it) {
-    if (!it || !it.image) return h('div', { class: 'gear-img empty', 'aria-hidden': 'true' }, [h('span', { text: 'No photo yet' })]);
-    return h('figure', { class: 'gear-img' }, [
-      h('img', { src: it.image, alt: it.name, loading: 'lazy' }),
-      it.imageCredit ? h('figcaption', {}, [it.imageSource ? h('a', { href: it.imageSource, target: '_blank', rel: 'noopener', text: 'Photo: ' + it.imageCredit }) : 'Photo: ' + it.imageCredit]) : null
-    ]);
+    if (!it || !it.image) return null;
+    return h('figure', { class: 'gear-img' }, [h('img', { src: it.image, alt: it.name, loading: 'lazy' })]);
   }
   function gearCard(name, maker, role, specs, usage, actions, imgItem) {
     return h('section', { class: 'card cat-card gear-card' }, [
       gearImage(Object.assign({ name: name }, imgItem || {})),
       h('div', { class: 'cat-top' }, [h('h3', { text: name }), usage ? h('span', { class: 'muted', style: 'font-size:12px', text: usage.n + ' ' + usage.label }) : null]),
-      maker ? h('div', { class: 'cat-sub', text: maker }) : null,
-      role ? h('p', { class: 'gear-role', text: role }) : null,
-      specs && specs.length ? kv(specs) : null,
-      usage && usage.first ? h('div', { class: 'cat-sub muted', text: usage.first === usage.last ? 'Used on ' + shortDay(usage.first) : 'Used ' + shortDay(usage.first) + ' to ' + shortDay(usage.last) }) : null,
+      disclosure('Details', [kv((specs || []).concat([
+        ['Maker', maker && name.toLowerCase().indexOf(maker.toLowerCase()) < 0 ? maker : null], ['Role', role],
+        ['First used', usage && usage.first ? shortDay(usage.first) : null], ['Last used', usage && usage.last && usage.last !== usage.first ? shortDay(usage.last) : null]
+      ]))]),
       actions && actions.length ? h('div', { class: 'gear-actions' }, actions) : null
     ]);
   }
@@ -1334,8 +1319,8 @@
     document.title = 'Gear · Daily Brew Log';
     var cats = (GEAR.categories || []).slice();
     var items = GEAR.items || {};
-    app.appendChild(h('div', { class: 'page-head' }, [h('h1', { text: 'Gear' }), h('p', { text: 'Everything used to brew, measure and log these coffees' })]));
-    app.appendChild(card('How a brew is logged', [setupFlow()]));
+    app.appendChild(h('div', { class: 'page-head' }, [h('h1', { text: 'Gear' })]));
+    app.appendChild(disclosure('Logging setup', [setupFlow()]));
     cats.forEach(function (cat) {
       var cards = [];
       if (cat === 'Brewers') {
@@ -1416,8 +1401,7 @@
     document.title = 'Roasts · Daily Brew Log';
     var beanF = route.q.get('bean') || 'all';
     var list = ROASTS.filter(function (r) { return beanF === 'all' || r.bean === beanF; }).slice().reverse();
-    var curves = ROASTS.filter(function (r) { return r.curveSource === 'log'; }).length;
-    app.appendChild(h('div', { class: 'page-head' }, [h('h1', { text: 'Roasts' }), h('p', { text: plural(ROASTS.length, 'batch', 'batches') + ' roasted at home · ' + curves + ' with logged curves' })]));
+    app.appendChild(h('div', { class: 'page-head' }, [h('h1', { text: 'Roasts' })]));
     var beanIds = Array.from(new Set(ROASTS.map(function (r) { return r.bean; })));
     var seg = h('div', { class: 'seg', role: 'group', 'aria-label': 'Bean' }, [['all', 'All beans']].concat(beanIds.map(function (id) { return [id, BEANS[id] ? BEANS[id].name : id]; })).map(function (o) {
       return h('a', { href: o[0] === 'all' ? '#/roasts' : '#/roasts?bean=' + o[0], class: 'seg-link', 'aria-pressed': beanF === o[0] ? 'true' : 'false', text: o[1] });
@@ -1431,8 +1415,8 @@
         var st = brewStats(roastBrews(r.id));
         var row = h('a', { class: 'card brew roast-row', href: '#/roasts/' + r.id }, [
           h('div', { class: 'brew-main', style: 'grid-column:1 / 3' }, [
-            h('div', { class: 'brew-title' }, [h('span', { class: 'bean', text: r.label }), h('span', { class: 'seq', text: BEANS[r.bean] ? BEANS[r.bean].name : '' })]),
-            h('div', { class: 'meta' }, [r.machine, r.curveName ? 'Curve: ' + r.curveName : null, r.colorWhole != null ? 'Omni ' + fmt(r.colorWhole, 1) + ' whole / ' + fmt(r.colorGround, 1) + ' ground' : null]
+            h('div', { class: 'brew-title' }, [h('span', { class: 'bean', text: r.label })]),
+            h('div', { class: 'meta' }, [r.machine, r.colorWhole != null ? 'Omni ' + fmt(r.colorWhole, 1) + ' whole / ' + fmt(r.colorGround, 1) + ' ground' : null]
               .filter(Boolean).map(function (t) { return h('span', { class: 'tag', text: t }); })),
             roastStatsRow(r),
             h('div', { class: 'taste' }, [h('span', { class: 'q' + (st.n ? '' : ' muted'), text: st.n ? plural(st.n, 'brew') + ' · median yield ' + fmt(st.ey, 1) + '%' + (st.rated ? ' · liked ' + st.liked + ' of ' + st.rated : '') : 'No brews logged from this batch' })])
@@ -1465,8 +1449,8 @@
     document.title = r.label + ' · Daily Brew Log';
     var bean = BEANS[r.bean], list = roastBrews(id), st = brewStats(list);
     app.appendChild(h('div', { class: 'detail-head' }, [
-      h('div', {}, [h('div', { class: 'when', text: 'Roast batch · ' + dayLabel(r.date, true) + ', ' + r.date.slice(0, 4) }), h('h1', { text: r.label }),
-        h('div', { class: 'meta' }, [bean ? h('a', { class: 'tag tag-link', href: '#/beans/' + r.bean, text: bean.name + ' →' }) : null, h('span', { class: 'tag', text: r.machine }), r.curveName ? h('span', { class: 'tag', text: 'Curve: ' + r.curveName }) : null])]),
+      h('div', {}, [h('div', { class: 'when', text: dayLabel(r.date, true) + ', ' + r.date.slice(0, 4) }), h('h1', { text: r.label }),
+        h('div', { class: 'meta' }, [bean ? h('a', { class: 'tag tag-link', href: '#/beans/' + r.bean, text: bean.name + ' →' }) : null, h('span', { class: 'tag', text: r.machine })])]),
       list.length ? h('a', { class: 'ghost-btn', href: '#/?roast=' + id, text: 'Show its brews in the list' }) : null
     ]));
     app.appendChild(h('div', { class: 'tiles' }, [
@@ -1480,13 +1464,12 @@
     var curveBox = h('div', { style: 'min-height:120px' });
     var curveCard;
     if (r.curveSource === 'log') {
-      curveCard = card('Roast curve', [legendKeys([{ color: 'var(--s1)', name: 'Bean temperature' }, { color: 'var(--deemph)', name: 'Target curve' }, { color: 'var(--s2)', name: 'Rate of rise' }, { color: 'var(--s3)', name: 'Heater' }, { color: 'var(--s4)', name: 'Fan' }]), curveBox,
-        h('p', { class: 'card-note', text: 'Logged by Cardputer Roast every second, shown in 2 s steps from charge to drop.' + (r.rorAtFc != null ? ' RoR at first crack ' + fmt(r.rorAtFc, 1) + ' °C/min.' : '') + (r.maxHeat != null ? ' Max heater ' + fmt(r.maxHeat, 1) + '%.' : '') })]);
+      curveCard = card('Roast curve', [legendKeys([{ color: 'var(--s1)', name: 'Bean temperature' }, { color: 'var(--deemph)', name: 'Target curve' }, { color: 'var(--s2)', name: 'Rate of rise' }, { color: 'var(--s3)', name: 'Heater' }, { color: 'var(--s4)', name: 'Fan' }]), curveBox]);
     } else if (r.curveSource === 'image') {
       curveCard = card('Roast curve', [h('figure', { class: 'roast-shot' }, [h('img', { src: r.image, alt: 'Roast curve screenshot for ' + r.label, loading: 'lazy' }),
-        h('figcaption', { text: 'Screenshot from the myERoast app (labels in Chinese). Red: bean temperature; gray: target curve; magenta: heater; blue: fan; teal: rate of rise.' })])]);
+        legendKeys([{ color: '#d33', name: 'Bean temperature' }, { color: '#888', name: 'Target' }, { color: '#c3b', name: 'Heater' }, { color: '#36c', name: 'Fan' }, { color: '#399', name: 'RoR' }])])]);
     } else {
-      curveCard = card('Roast curve', [h('p', { class: 'muted', text: 'Only the key marks were recorded for this batch, so there is no curve.' })]);
+      curveCard = card('Roast curve', [h('p', { class: 'muted', text: 'No curve recorded.' })]);
     }
     var marks = h('tbody');
     [['Dry end', r.dry], ['First crack', r.fc], ['First crack end', r.fcEnd], ['Drop', r.drop]].forEach(function (m) {
@@ -1494,14 +1477,15 @@
       marks.appendChild(h('tr', {}, [h('td', { text: m[0] }), h('td', { class: 'n', text: m[1] ? mmss(m[1].t) : '-' }), h('td', { class: 'n', text: m[1] ? fmt(m[1].bt, 1) + ' °C' : '-' })]));
     });
     var left = h('div', { class: 'stack' }, [curveCard,
-      card('Notes', [h('table', { class: 'list-table' }, [h('thead', {}, [h('tr', {}, [h('th', { text: 'Mark' }), h('th', { class: 'n', text: 'Time' }), h('th', { class: 'n', text: 'Bean temp' })])]), marks]),
-        r.note ? h('p', { class: 'taste-big', style: 'font-size:14px', text: r.note }) : null])]);
-    var gcc = goldCupCard('Brewing control chart', 'Blue marks brews made from this batch.');
-    var siblings = ROASTS.filter(function (x) { return x.bean === r.bean; });
+      disclosure('Marks and profile', [h('table', { class: 'list-table' }, [h('thead', {}, [h('tr', {}, [h('th', { text: 'Mark' }), h('th', { class: 'n', text: 'Time' }), h('th', { class: 'n', text: 'Bean temp' })])]), marks]),
+        kv([['Profile', r.curveName], ['RoR at first crack', r.rorAtFc != null ? fmt(r.rorAtFc, 1) + ' °C/min' : null], ['Max heater', r.maxHeat != null ? fmt(r.maxHeat, 1) + '%' : null]])])]);
+    if (r.note) left.appendChild(card('Notes', [h('p', { class: 'taste-big', style: 'font-size:14px', text: r.note })]));
+    var gcc = goldCupCard('Brewing control chart');
+    var siblings = ROASTS.filter(function (x) { return x.bean === r.bean && x.id !== r.id; });
     var right = h('div', { class: 'stack' }, [gcc.card,
-      card('Other batches of ' + (bean ? bean.name : 'this bean'), [h('div', { class: 'chips-d' }, siblings.map(function (x) {
-        return x.id === r.id ? h('span', { class: 'chip-d', style: 'font-weight:700;color:var(--text-primary)', text: x.label }) : h('a', { class: 'chip-d', style: 'text-decoration:none', href: '#/roasts/' + x.id, text: x.label });
-      }))])]);
+      siblings.length ? card('Other batches', [h('div', { class: 'chips-d' }, siblings.map(function (x) {
+        return h('a', { class: 'chip-d', style: 'text-decoration:none', href: '#/roasts/' + x.id, text: x.label });
+      }))]) : null]);
     var withRest = list.filter(function (b) { return b.rest != null && b.ey != null; });
     var restBox = h('div', {});
     if (withRest.length >= 2) right.appendChild(card('Yield by days off roast', [restBox, shapeLegend(true)]));
@@ -1541,7 +1525,7 @@
         ] });
       });
     }
-    container.appendChild(card('Roast curves', [chips, box, h('p', { class: 'card-note', text: 'Logged curves of this bean on the same axes. Pick up to 4 batches.' })]));
+    container.appendChild(card('Roast curves', [chips, box]));
     draw();
     return true;
   }
@@ -1595,7 +1579,14 @@
     BREWS.forEach(function (b, i) { b.idx = i; BY_SLUG[b.slug] = b; });
     LAST_DAY = BREWS[BREWS.length - 1].date;
     DAYS = Array.from(new Set(BREWS.map(function (b) { return b.date; })));
-    document.getElementById('brand-sub').textContent = plural(BREWS.length, 'brew') + ' · ' + plural(DAYS.length, 'day') + ' · ' + shortDay(DAYS[0]) + ' to ' + shortDay(LAST_DAY) + ', ' + LAST_DAY.slice(0, 4);
+    var sources = document.getElementById('asset-sources');
+    if (sources) {
+      var credits = Object.values(BREWERS).concat(Object.values(GEAR.items || {})).filter(function (it) { return it.imageCredit && it.imageSource; });
+      var seen = {};
+      sources.replaceChildren(h('summary', { text: 'Image sources' }), h('ul', {}, credits.filter(function (it) { if (seen[it.imageSource]) return false; seen[it.imageSource] = true; return true; }).map(function (it) {
+        return h('li', {}, [h('a', { href: it.imageSource, target: '_blank', rel: 'noopener', text: it.name + ' — ' + it.imageCredit })]);
+      })));
+    }
     loadSel();
     lastRoute = parseRoute().name;
     rerender();

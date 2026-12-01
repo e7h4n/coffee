@@ -25,7 +25,6 @@
       <span class="brand-mark" aria-hidden="true"></span>
       <span class="brand-text">
         <strong>Daily Brew Log</strong>
-        <span class="muted" id="brand-sub">Loading…</span>
       </span>
     </a>
     <nav class="tabs" aria-label="Sections">
@@ -44,8 +43,15 @@
   <div class="tray" id="tray" hidden></div>
   <div class="tooltip" id="tooltip" role="status" hidden></div>
   <footer class="site-footer">
-    <span>Logged with <a href="https://github.com/e7h4n/coffee-watch" target="_blank" rel="noopener">Coffee Watch</a>, a DIY brew logger, and synced by hand. Shown by date only.</span>
-    <span>Open data: <a href="data/brews.csv">brews.csv</a> · <a href="data/beans.json">beans.json</a> · <a href="data/roasts.json">roasts.json</a> · <a href="data/brewers.json">brewers.json</a> · <a href="data/gear.json">gear.json</a> · per-brew JSON and 10 Hz CSV on each page</span>
+    <span><a href="https://github.com/e7h4n/coffee-watch" target="_blank" rel="noopener">Coffee Watch</a> · <a href="data/brews.csv">brews.csv</a> · <a href="data/beans.json">beans.json</a> · <a href="data/roasts.json">roasts.json</a> · <a href="data/brewers.json">brewers.json</a> · <a href="data/gear.json">gear.json</a></span>
+    <details><summary>Chart methods</summary><ul>
+      <li>Control charts: extraction yield (%) × TDS (%). Shaded band: 18–22% yield. Blue: selected brews; grey: others.</li>
+      <li>EY follows each record's formula: immersion = TDS / (1 − TDS) × water / dose; beverage = TDS × beverage / dose. TDS and EY are fractions in these formulas.</li>
+      <li>Brew curves: 10 Hz source samples, 2 s median filter, 0.5 s plotted steps. Valve opening is a vertical line. Earlier records may have no curve.</li>
+      <li>Roast logs: Cardputer Roast, 2 s plotted steps from charge to drop. Historical screenshots: myERoast.</li>
+      <li>Descriptors follow the SCA Flavor Wheel and CVA. Supplier notes and individual cup tastings are separate.</li>
+    </ul></details>
+    <details id="asset-sources"></details>
   </footer>
 </div>
 <script src="app.js?v=__ASSET_VERSION__"></script>
