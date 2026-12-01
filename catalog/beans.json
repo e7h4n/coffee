@@ -1,4 +1,18 @@
 {
+  "huellas-de-jaguar-gesha": {
+    "name": "Bolivia Caranavi Huellas de Jaguar Gesha Washed",
+    "full": "Bolivia, Karutani, Caranavi, Huellas de Jaguar, Juan Jose Machicado, Gesha, Traditionally Washed",
+    "origin": "Bolivia",
+    "region": "Karutani, Caranavi",
+    "producer": "Juan Jose Machicado",
+    "variety": "Gesha",
+    "process": "Washed",
+    "processNote": "Traditionally washed, as stated on the bag.",
+    "source": "Commercial",
+    "roaster": "Saint Frank Coffee",
+    "bagNotes": ["Clementine", "Peach", "Jasmine", "Earl Grey tea"],
+    "match": ["HUELLAS DE JAGUAR", "Huellas de Jaguar"]
+  },
   "gotiti": {
     "name": "Ethiopia Yirgacheffe Gotiti Washed",
     "full": "Ethiopia, Yirgacheffe, Gotiti, Heirloom, Washed",
