@@ -1157,17 +1157,16 @@
     if (!bn) { app.appendChild(h('div', { class: 'card empty', text: 'Bean not found.' })); return; }
     document.title = bn.name + ' · Daily Brew Log';
     var list = beanBrews(id), st = brewStats(list);
-    app.appendChild(h('div', { class: 'detail-head' }, [
+    app.appendChild(h('div', { class: 'bean-summary' }, [
       h('div', { class: 'bean-identity' }, [bn.image ? h('figure', { class: 'bean-hero' }, [beanArtwork(bn, null, false)]) : null, h('h1', { class: bn.image ? 'sr-only' : '', text: bn.name })]),
-      list.length ? h('a', { class: 'ghost-btn', href: '#/?bean=' + id, text: 'Show in brew list' }) : null
-    ]));
-    app.appendChild(h('div', { class: 'tiles' }, [
-      tile('Brews', String(st.n), '', st.n ? plural(st.days, 'day') : null),
-      tile('Liked', st.rated ? String(st.liked) : '-', '', st.rated ? 'of ' + st.rated + ' rated' : 'No ratings yet'),
-      tile('Median yield', fmt(st.ey, 1), st.ey != null ? '%' : ''),
-      tile('Median TDS', fmt(st.tds, 2), st.tds != null ? '%' : ''),
-      tile('First brewed', st.first ? shortDay(st.first) : '-'),
-      tile('Last brewed', st.last ? shortDay(st.last) : '-')
+      h('div', { class: 'bean-overview' }, [h('div', { class: 'tiles' }, [
+        tile('Brews', String(st.n), '', st.n ? plural(st.days, 'day') : null),
+        tile('Liked', st.rated ? String(st.liked) : '-', '', st.rated ? 'of ' + st.rated + ' rated' : null),
+        tile('Median yield', fmt(st.ey, 1), st.ey != null ? '%' : ''),
+        tile('Median TDS', fmt(st.tds, 2), st.tds != null ? '%' : ''),
+        tile('First brewed', st.first ? shortDay(st.first) : '-'),
+        tile('Last brewed', st.last ? shortDay(st.last) : '-')
+      ]), list.length ? h('a', { class: 'ghost-btn', href: '#/?bean=' + id, text: 'Show in brew list' }) : null])
     ]));
     var about = disclosure('Details', [kv([['Coffee', bn.full], ['Source', bn.source], ['Origin', bn.origin], ['Region', bn.region], ['Farm', bn.farm], ['Producer', bn.producer], ['Altitude', bn.altitude],
       ['Variety', bn.variety], ['Grade', bn.grade], ['Process', bn.process + (bn.processNote && bn.processNote !== bn.process ? ' (' + bn.processNote + ')' : '')], ['Harvest', bn.harvest],

@@ -348,10 +348,13 @@ table.data th { color: var(--text-muted); font-weight: 500; }
 .gear-card > .fold .card-b { padding: 8px 0; }
 #asset-sources summary { cursor: pointer; }
 #asset-sources ul { max-width: 440px; padding-left: 18px; line-height: 1.8; }
+.bean-summary { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 24px; align-items: center; margin-bottom: 16px; }
+.bean-overview .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.bean-overview > .ghost-btn { display: inline-block; }
 .bean-identity { display: flex; align-items: center; gap: 24px; min-width: 0; flex: 1; }
 .bean-hero { margin: 0; width: 320px; flex: 0 0 320px; }
 .bean-hero img { width: 100%; height: auto; display: block; border: 1px solid var(--border); border-radius: 10px; box-sizing: border-box; }
-@media (max-width: 720px) { .bean-identity { flex: 1 0 100%; width: 100%; flex-direction: column; align-items: flex-start; gap: 14px; } .bean-hero { width: min(100%, 400px); flex: auto; } }
+@media (max-width: 720px) { .bean-summary { grid-template-columns: minmax(0, 1fr); gap: 16px; } .bean-overview .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .bean-identity { flex: 1 0 100%; width: 100%; flex-direction: column; align-items: flex-start; gap: 14px; } .bean-hero { width: min(100%, 400px); flex: auto; } }
 .cat-card { display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; text-decoration: none; color: inherit; transition: border-color .12s; }
 .cat-card:hover { border-color: color-mix(in srgb, var(--s1) 40%, var(--border)); }
 .cat-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
