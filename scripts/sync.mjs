@@ -73,12 +73,15 @@ function medianFilter(vals, half) {
   }
   return out;
 }
-function parseTrace(file, elapsedMs) {
+function parseTrace(file, elapsedMs, trimBeforeFiltering = false) {
   const lines = fs.readFileSync(file, 'utf8').trim().split(/\r?\n/);
   const cols = lines[0].split(',');
   const ix = (n) => cols.indexOf(n);
   const num = (s) => (s === undefined || s === '' || s === 'nan' ? null : Number(s));
-  const rows = lines.slice(1).map((l) => l.split(','));
+  // A confirmed early finish must also exclude later handling artifacts from
+  // the median-filter window, not merely hide their plotted points.
+  const rows = lines.slice(1).map((l) => l.split(',')).filter((r) =>
+    !trimBeforeFiltering || (Number(r[ix('t_ms')]) >= 0 && Number(r[ix('t_ms')]) <= elapsedMs));
   const t = rows.map((r) => Number(r[ix('t_ms')]));
   const w = rows.map((r) => num(r[ix('weight_g')]));
   const p = rows.map((r) => num(r[ix('probe_c')]));
@@ -175,9 +178,11 @@ for (const f of files) {
   const roastDate = (rz && rz.date) ?? cur.roastDate ?? sca.roastDate ?? (bean && beans[bean].roastDate) ?? (/^\d{4}-\d{2}-\d{2}$/.test(notes.roast_date || '') ? notes.roast_date : null);
   const slug = day.replace(/-/g, '') + '-' + crypto.createHash('sha1').update(sid).digest('hex').slice(0, 6);
   const tracePath = path.join(RAW, `brew-${r.id}-trace.csv`);
-  const elapsed = r.elapsed_ms ? Math.round(r.elapsed_ms / 1000) : null;
+  const hasTimeOverride = Number.isFinite(cur.time) && cur.time > 0;
+  const elapsedMs = hasTimeOverride ? cur.time * 1000 : r.elapsed_ms;
+  const elapsed = elapsedMs ? Math.round(elapsedMs / 1000) : null;
   let trace = null;
-  if (r.probe_trace && fs.existsSync(tracePath)) trace = parseTrace(tracePath, r.elapsed_ms);
+  if (r.probe_trace && fs.existsSync(tracePath)) trace = parseTrace(tracePath, elapsedMs, hasTimeOverride);
   let valve = r.drain_start_ms && r.drain_start_ms >= 20000 ? r1(r.drain_start_ms / 1000) : null;
   if (cur.valve != null) valve = cur.valve;
   const brew = {

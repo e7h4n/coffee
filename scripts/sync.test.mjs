@@ -43,6 +43,39 @@ test('curated Pulsar Mini correction recalculates beverage EY without changing o
   } finally { fs.rmSync(root, { recursive: true, force: true }); }
 });
 
+test('confirmed early finish crops all curve outputs before smoothing', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'coffee-trim-test-'));
+  try {
+    for (const d of ['scripts', 'catalog', 'raw', 'data']) fs.mkdirSync(path.join(root, d));
+    fs.copyFileSync(fileURLToPath(new URL('./sync.mjs', import.meta.url)), path.join(root, 'scripts/sync.mjs'));
+    const catalogs = { beans: {}, brews: { brews: { 'session-1': { time: 180 } } }, brewers: { Switch: { formula: 'immersion' } }, gear: {}, roasts: { roasts: {} } };
+    for (const [name, data] of Object.entries(catalogs)) fs.writeFileSync(path.join(root, 'catalog', name + '.json'), JSON.stringify(data));
+    const record = { id: 'test-session-1', created_at: '2026-12-01T00:57:54Z', status: 'complete', brewer: 'Switch', dose_g: 15, water_ml: 252.4, beverage_g: 201.5, tds_percent: 1.14, extraction_percent: 19.45, elapsed_ms: 216726, probe_trace: {} };
+    fs.writeFileSync(path.join(root, 'raw/brew-test.json'), JSON.stringify(record));
+    const rows = ['t_ms,weight_g,probe_c,out_g'];
+    for (let t = 0; t <= 217000; t += 100) rows.push(`${t},${t <= 180000 ? 250 : 9999},${t <= 180000 ? 76 : 9999},${t <= 180000 ? 211 : 9999}`);
+    fs.writeFileSync(path.join(root, 'raw/brew-test-session-1-trace.csv'), rows.join('\n'));
+    execFileSync(process.execPath, [path.join(root, 'scripts/sync.mjs')]);
+    const { brews: [b] } = JSON.parse(fs.readFileSync(path.join(root, 'data/index.json')));
+    assert.equal(b.time, 180);
+    assert.equal(b.beverage, 201.5);
+    assert.equal(b.ey, 19.45);
+    assert.equal(b.peak, 76);
+    const trace = JSON.parse(fs.readFileSync(path.join(root, 'data/traces', b.slug + '.json')));
+    for (const series of [trace, b.thumb]) {
+      assert.equal(series.t.at(-1), 180);
+      assert.ok(series.t.every(t => t <= 180));
+      assert.ok(series.w.every(w => w === 250));
+      assert.ok(series.p.every(p => p === 76));
+      assert.ok(series.o.every(o => o === 211));
+    }
+    const csv = fs.readFileSync(path.join(root, 'data/csv', b.slug + '.csv'), 'utf8').trim().split('\n');
+    assert.equal(csv.at(-1), '180.0,250,76,211');
+    assert.ok(!csv.some(row => row.includes('9999')));
+    assert.equal(JSON.parse(fs.readFileSync(path.join(root, 'data/brews', b.slug + '.json'))).time, 180);
+  } finally { fs.rmSync(root, { recursive: true, force: true }); }
+});
+
 test('finished brews do not require TDS; unfinished sessions stay private', () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'coffee-sync-test-'));
   try {

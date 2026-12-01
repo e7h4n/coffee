@@ -1,6 +1,12 @@
 {
  "_doc": "Curated public fields per brew, keyed by the record id without the device prefix. See README for the field contract.",
  "brews": {
+  "ce66b17bbdfb863b-1": {
+   "bean": "huellas-de-jaguar-gesha",
+   "brewer": "SwitchAlpha",
+   "time": 180,
+   "correction": "User confirmed the dripper was removed at 3:00; automatic stop failed. Duration and public curves are cropped to 180 seconds, excluding later handling artifacts. Source TDS, beverage mass and EY are unchanged."
+  },
   "cd992cd36fe2e9e4-2": {
    "rating": "ok",
    "mouthfeel": ["Light body"],
