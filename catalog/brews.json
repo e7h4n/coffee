@@ -1,6 +1,10 @@
 {
  "_doc": "Curated public fields per brew, keyed by the record id without the device prefix. See README for the field contract.",
  "brews": {
+  "d93c73112f456994-2": {
+   "roast": "2026-11-06-gotiti-4",
+   "brewer": "Switch"
+  },
   "d93c73112f456994-1": {
    "bean": "huellas-de-jaguar-gesha",
    "brewer": "Switch"
