@@ -144,8 +144,8 @@ main { max-width: 1280px; margin: 0 auto; padding: 8px 24px 120px; }
 details.fold > summary { list-style: none; cursor: pointer; padding-bottom: 12px; }
 details.fold[open] > summary { padding-bottom: 0; }
 details.fold > summary::-webkit-details-marker { display: none; }
-details.fold > summary h2::after { content: "▾"; margin-left: 6px; color: var(--text-muted); font-size: 11px; display: inline-block; transition: transform .15s; }
-details.fold:not([open]) > summary h2::after { transform: rotate(-90deg); }
+details.fold > summary h2::after, details.fold > summary .disclosure-title::after { content: "▾"; margin-left: 6px; color: var(--text-muted); font-size: 11px; display: inline-block; transition: transform .15s; }
+details.fold:not([open]) > summary h2::after, details.fold:not([open]) > summary .disclosure-title::after { transform: rotate(-90deg); }
 .ghost-btn { white-space: nowrap; }
 .card-b { padding: 8px 16px 16px; }
 .card-note { font-size: 12px; color: var(--text-muted); margin: 8px 0 0; }
