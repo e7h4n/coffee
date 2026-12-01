@@ -54,6 +54,14 @@ The site has a page for every coffee (`#/beans`) and every brewer (`#/brewers`),
 
 `catalog/gear.json` lists everything else on the Gear page (`#/gear`): logging hardware, refractometer, scales and grinders, grouped by `categories`. Each item has `name`, `maker`, `role`, optional `specs` (`[label, value]` pairs), `link` / `linkLabel` and `since`. Usage counts come from the brews: `grinder` matches the grinder code, `twoScale` counts two-scale brews, `tds` counts TDS readings and `curves` counts brews with a curve. Brewers on that page come from `catalog/brewers.json`. Published as `data/gear.json`.
 
+### Bean artwork and tasting-note attribution
+
+Every bean has a self-contained, editable SVG at `web/img/beans/<bean-id>.svg`, displayed on its card and detail page. Run `npm run bean-art` to regenerate from `catalog/beans.json` and the design briefs in `catalog/bean-art.json`; `npm test` checks determinism, local references and public metadata consistency. The SVGs use local serif/sans font stacks, not remote font services.
+
+Commercial artwork is an original editorial adaptation, not a product photograph or an exact brand-font reproduction. SEY El Tambo, Yaye and Huila use colours and serif/letter-spaced sans hierarchy verified from the supplied coffee-card photos. Esmeralda uses the black-and-ivory curved sleeve in the supplied Lino 6HC retailer image. Saint Frank and Captain George reference the supplied bags. AOKKA and the unidentified Gesha Village roaster use original catalogue artwork rather than invented packaging. Home roasts share a fixed typographic/contour-line system with stable per-bean colours.
+
+`bagNotes` are supplier descriptors, never an assertion that every brewed cup has those flavours. `roasterNotes` holds a verified descriptive excerpt; `bagNotesSource` distinguishes a photographed roaster card from retailer copy. El Tambo's photographed end-of-season card confirms Lychee, Oolong and Mango. Brew ratings, perceived flavours and comparisons remain attached to individual cups. Unknown roaster identities, dates and notes are not fabricated.
+
 ## Curation fields
 
 `catalog/brews.json` is keyed by the record id without its device prefix (`<random>-<seq>`, or the full `manual-…` id). Every field is optional:

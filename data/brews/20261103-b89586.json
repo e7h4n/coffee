@@ -6,6 +6,7 @@
   "manual": false,
   "bean": {
     "id": "alo",
+    "image": "img/beans/alo.svg",
     "name": "Ethiopia Guji ALO Boore Honey",
     "full": "Ethiopia, Guji, ALO Boore, Honey",
     "origin": "Ethiopia",

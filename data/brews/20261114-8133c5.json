@@ -6,6 +6,7 @@
   "manual": false,
   "bean": {
     "id": "geshavillage",
+    "image": "img/beans/geshavillage.svg",
     "name": "Ethiopia Gesha Village Gesha 1931 Natural",
     "full": "Ethiopia, Gesha Village, Gesha 1931, Natural",
     "origin": "Ethiopia",

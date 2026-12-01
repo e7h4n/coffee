@@ -6,6 +6,7 @@
   "manual": false,
   "bean": {
     "id": "esmeralda",
+    "image": "img/beans/esmeralda.svg",
     "name": "Panama Boquete La Esmeralda Gesha Honey",
     "full": "Panama, Boquete, Hacienda La Esmeralda, Canas Verdes, Lino 6HC, Gesha, Honey",
     "origin": "Panama",
@@ -17,6 +18,7 @@
     "source": "Commercial",
     "roaster": "SEY Coffee",
     "roastDate": "2026-10-15",
+    "bagNotesSource": "Retailer description for Lino 6HC in the supplied product screenshot; not a transcribed SEY card.",
     "bagNotes": [
       "Jasmine",
       "Bergamot",

@@ -6,6 +6,7 @@
   "manual": false,
   "bean": {
     "id": "gotiti",
+    "image": "img/beans/gotiti.svg",
     "name": "Ethiopia Yirgacheffe Gotiti Washed",
     "full": "Ethiopia, Yirgacheffe, Gotiti, Heirloom, Washed",
     "origin": "Ethiopia",

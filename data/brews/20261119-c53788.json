@@ -6,6 +6,7 @@
   "manual": false,
   "bean": {
     "id": "yaye-arbegona",
+    "image": "img/beans/yaye-arbegona.svg",
     "name": "Ethiopia Sidama Yaye Arbegona Washed",
     "full": "Ethiopia, Sidama, Arbegona, Yaye, Ethiopian Landrace, Washed",
     "origin": "Ethiopia",
@@ -21,7 +22,9 @@
       "Watermelon",
       "Floral",
       "Berry"
-    ]
+    ],
+    "roasterNotes": "In the cup we find watermelon, a lovely florality, and berries.",
+    "bagNotesSource": "SEY Yaye Arbegona card, transcribed from the supplied photograph."
   },
   "roast": null,
   "batch": null,

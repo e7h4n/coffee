@@ -6,6 +6,7 @@
   "manual": false,
   "bean": {
     "id": "huakui",
+    "image": "img/beans/huakui.svg",
     "name": "Ethiopia Guji Hambella Natural",
     "full": "Ethiopia, Guji, Hambella, Heirloom, Natural",
     "origin": "Ethiopia",

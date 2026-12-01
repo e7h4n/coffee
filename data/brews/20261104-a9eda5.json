@@ -6,6 +6,7 @@
   "manual": false,
   "bean": {
     "id": "limu",
+    "image": "img/beans/limu.svg",
     "name": "Ethiopia Limu Washed",
     "full": "Ethiopia, Limu, G2, Washed",
     "origin": "Ethiopia",

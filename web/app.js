@@ -1141,11 +1141,12 @@
       app.appendChild(h('div', { class: 'cat-grid' }, list.map(function (it) {
         var bn = BEANS[it.id], st = it.st;
         var sub = [bn.origin, bn.process, bn.roaster || bn.source].filter(function (v, i, a) { return v && a.indexOf(v) === i; }).join(' · ');
-        return h('a', { class: 'card cat-card', href: '#/beans/' + it.id }, [
+        return h('a', { class: 'card cat-card bean-card', href: '#/beans/' + it.id }, [
+          bn.image ? h('img', { class: 'bean-art', src: bn.image, alt: bn.name + ' — original label-inspired artwork', loading: 'lazy', width: '960', height: '600' }) : null,
           h('div', { class: 'cat-top' }, [h('h3', { text: bn.name }), h('span', { class: 'muted', style: 'font-size:12px', text: plural(st.n, 'brew') })]),
           h('div', { class: 'cat-sub', text: sub }),
           h('div', { class: 'stats' }, [stat('Median yield', fmt(st.ey, 1), '%'), stat('Median TDS', fmt(st.tds, 2), '%'), stat('Liked', st.rated ? st.liked + '/' + st.rated : '-'), stat('Last brewed', st.last ? shortDay(st.last) : '-')]),
-          bn.bagNotes ? h('div', { class: 'chips-d' }, bn.bagNotes.map(function (n) { return h('span', { class: 'chip-d', text: n }); })) : null
+          bn.bagNotes && bn.bagNotes.length ? h('div', { class: 'bean-notes' }, [h('div', { class: 'bean-notes-label', text: bn.source === 'Home roast' ? 'Green-coffee notes' : 'Roaster / bag notes' }), h('div', { class: 'chips-d' }, bn.bagNotes.map(function (n) { return h('span', { class: 'chip-d', text: n }); }))]) : null
         ]);
       })));
     });
@@ -1161,7 +1162,7 @@
     var list = beanBrews(id), st = brewStats(list);
     var tags = [bn.origin, bn.process, bn.roastLevel ? bn.roastLevel + ' roast' : null, bn.source, bn.roaster].filter(Boolean);
     app.appendChild(h('div', { class: 'detail-head' }, [
-      h('div', {}, [h('div', { class: 'when', text: 'Bean' }), h('h1', { text: bn.name }), h('div', { class: 'meta' }, tags.map(function (t) { return h('span', { class: 'tag', text: t }); }))]),
+      h('div', { class: 'bean-identity' }, [bn.image ? h('figure', { class: 'bean-hero' }, [h('img', { src: bn.image, alt: bn.name + ' — original label-inspired artwork', width: '960', height: '600' }), h('figcaption', { text: 'Original catalogue artwork · not a product photo' })]) : null, h('div', {}, [h('div', { class: 'when', text: 'Bean' }), h('h1', { text: bn.name }), h('div', { class: 'meta' }, tags.map(function (t) { return h('span', { class: 'tag', text: t }); }))])]),
       list.length ? h('a', { class: 'ghost-btn', href: '#/?bean=' + id, text: 'Show in brew list' }) : null
     ]));
     app.appendChild(h('div', { class: 'tiles' }, [
@@ -1176,6 +1177,12 @@
       ['Variety', bn.variety], ['Grade', bn.grade], ['Process', bn.process + (bn.processNote && bn.processNote !== bn.process ? ' (' + bn.processNote + ')' : '')], ['Harvest', bn.harvest],
       ['Roast', bn.roastLevel], ['Roaster', bn.roaster], ['Roasted', bn.roastDate ? dayLabel(bn.roastDate) + ', ' + bn.roastDate.slice(0, 4) : bn.roastNote],
       ['Bag notes', bn.bagNotes ? bn.bagNotes.join(', ') : null]]), bn.note ? h('p', { class: 'card-note', text: bn.note }) : null]);
+    if (bn.bagNotes && bn.bagNotes.length) app.appendChild(card(bn.source === 'Home roast' ? 'Green-coffee tasting notes' : bn.bagNotesSource && bn.bagNotesSource.indexOf('Retailer') === 0 ? 'Retailer tasting notes' : 'Roaster / bag tasting notes', [
+      h('div', { class: 'chips-d' }, bn.bagNotes.map(function (n) { return h('span', { class: 'chip-d', text: n }); })),
+      bn.roasterNotes ? h('p', { class: 'card-note', text: bn.roasterNotes }) : null,
+      bn.bagNotesSource ? h('p', { class: 'card-note', text: 'Source: ' + bn.bagNotesSource }) : null,
+      h('p', { class: 'card-note', text: 'These describe the coffee as supplied, not the flavour of every brew. Your own tasting notes are recorded with each cup.' })
+    ]));
     var left = h('div', { class: 'stack' }, [about]);
     var beanRoasts = ROASTS.filter(function (r) { return r.bean === id; });
     if (beanRoasts.length) {

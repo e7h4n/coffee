@@ -6,6 +6,7 @@
   "manual": false,
   "bean": {
     "id": "huellas-de-jaguar-gesha",
+    "image": "img/beans/huellas-de-jaguar-gesha.svg",
     "name": "Bolivia Caranavi Huellas de Jaguar Gesha Washed",
     "full": "Bolivia, Karutani, Caranavi, Huellas de Jaguar, Juan Jose Machicado, Gesha, Traditionally Washed",
     "origin": "Bolivia",
@@ -21,7 +22,9 @@
       "Peach",
       "Jasmine",
       "Earl Grey tea"
-    ]
+    ],
+    "roasterNotes": "Juicy clementine citrus and peach lead to notes of jasmine and Earl Grey tea.",
+    "bagNotesSource": "Saint Frank bag label, transcribed from the supplied photograph."
   },
   "roast": null,
   "batch": null,

@@ -6,6 +6,7 @@
   "manual": false,
   "bean": {
     "id": "leftover",
+    "image": "img/beans/leftover.svg",
     "name": "Mixed-Origin Blend",
     "full": "Whatever beans were left over, mixed together",
     "origin": "Mixed",

@@ -5,6 +5,8 @@
   "type": "module",
   "scripts": {
     "sync": "node scripts/sync.mjs",
+    "bean-art": "node scripts/bean-art.mjs",
+    "test": "node --test scripts/*.test.mjs",
     "build": "node scripts/build.mjs",
     "preview": "node scripts/build.mjs && node scripts/serve.mjs"
   },

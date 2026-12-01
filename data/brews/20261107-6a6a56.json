@@ -6,6 +6,7 @@
   "manual": false,
   "bean": {
     "id": "darkrider",
+    "image": "img/beans/darkrider.svg",
     "name": "Colombia Huila Caturra Washed",
     "full": "Colombia, Huila, Caturra, Washed",
     "origin": "Colombia",

@@ -1,5 +1,6 @@
 {
   "huellas-de-jaguar-gesha": {
+    "image": "img/beans/huellas-de-jaguar-gesha.svg",
     "name": "Bolivia Caranavi Huellas de Jaguar Gesha Washed",
     "full": "Bolivia, Karutani, Caranavi, Huellas de Jaguar, Juan Jose Machicado, Gesha, Traditionally Washed",
     "origin": "Bolivia",
@@ -11,9 +12,12 @@
     "source": "Commercial",
     "roaster": "Saint Frank Coffee",
     "bagNotes": ["Clementine", "Peach", "Jasmine", "Earl Grey tea"],
+    "roasterNotes": "Juicy clementine citrus and peach lead to notes of jasmine and Earl Grey tea.",
+    "bagNotesSource": "Saint Frank bag label, transcribed from the supplied photograph.",
     "match": ["HUELLAS DE JAGUAR", "Huellas de Jaguar"]
   },
   "gotiti": {
+    "image": "img/beans/gotiti.svg",
     "name": "Ethiopia Yirgacheffe Gotiti Washed",
     "full": "Ethiopia, Yirgacheffe, Gotiti, Heirloom, Washed",
     "origin": "Ethiopia",
@@ -29,6 +33,7 @@
     ]
   },
   "syrina": {
+    "image": "img/beans/syrina.svg",
     "name": "China Yunnan Lincang The Nest Estate Natural",
     "full": "China, Yunnan, Lincang, The Nest Estate, Natural",
     "origin": "China",
@@ -46,6 +51,7 @@
     ]
   },
   "limu": {
+    "image": "img/beans/limu.svg",
     "name": "Ethiopia Limu Washed",
     "full": "Ethiopia, Limu, G2, Washed",
     "origin": "Ethiopia",
@@ -59,6 +65,7 @@
     ]
   },
   "alo": {
+    "image": "img/beans/alo.svg",
     "name": "Ethiopia Guji ALO Boore Honey",
     "full": "Ethiopia, Guji, ALO Boore, Honey",
     "origin": "Ethiopia",
@@ -71,6 +78,7 @@
     ]
   },
   "mix1031": {
+    "image": "img/beans/mix1031.svg",
     "name": "Ethiopia Limu & Guji Blend",
     "full": "Ethiopia blend: Limu Washed batches 1 and 2, and Guji ALO Boore Honey batch 3, roasted Oct 31",
     "origin": "Ethiopia",
@@ -82,6 +90,7 @@
     ]
   },
   "darkrider": {
+    "image": "img/beans/darkrider.svg",
     "name": "Colombia Huila Caturra Washed",
     "full": "Colombia, Huila, Caturra, Washed",
     "origin": "Colombia",
@@ -103,6 +112,7 @@
     ]
   },
   "eltambo": {
+    "image": "img/beans/eltambo.svg",
     "name": "Colombia El Tambo Chiroso Washed",
     "full": "Colombia, El Tambo, Daniel Caro Lopez, Chiroso, Washed",
     "origin": "Colombia",
@@ -113,11 +123,15 @@
     "source": "Commercial",
     "roaster": "SEY Coffee",
     "roastNote": "Roasted in the first week of October 2026",
+    "bagNotes": ["Lychee", "Oolong", "Mango"],
+    "roasterNotes": "Daniel Caro's last harvest of the season is a lovely end to an exceptional year. In the cup we find lychee, oolong, and mango.",
+    "bagNotesSource": "SEY El Tambo — End of Season card, transcribed from the supplied photograph.",
     "match": [
       "El Tambo"
     ]
   },
   "esmeralda": {
+    "image": "img/beans/esmeralda.svg",
     "name": "Panama Boquete La Esmeralda Gesha Honey",
     "full": "Panama, Boquete, Hacienda La Esmeralda, Canas Verdes, Lino 6HC, Gesha, Honey",
     "origin": "Panama",
@@ -129,6 +143,7 @@
     "source": "Commercial",
     "roaster": "SEY Coffee",
     "roastDate": "2026-10-15",
+    "bagNotesSource": "Retailer description for Lino 6HC in the supplied product screenshot; not a transcribed SEY card.",
     "bagNotes": [
       "Jasmine",
       "Bergamot",
@@ -140,6 +155,7 @@
     ]
   },
   "geshavillage": {
+    "image": "img/beans/geshavillage.svg",
     "name": "Ethiopia Gesha Village Gesha 1931 Natural",
     "full": "Ethiopia, Gesha Village, Gesha 1931, Natural",
     "origin": "Ethiopia",
@@ -159,6 +175,7 @@
     ]
   },
   "aokka": {
+    "image": "img/beans/aokka.svg",
     "name": "Brazil Sao Antonio Natural",
     "full": "Brazil, Sao Antonio, Mundo Novo / Catuai / Catucai, Natural",
     "origin": "Brazil",
@@ -179,6 +196,7 @@
     ]
   },
   "leftover": {
+    "image": "img/beans/leftover.svg",
     "name": "Mixed-Origin Blend",
     "full": "Whatever beans were left over, mixed together",
     "origin": "Mixed",
@@ -190,6 +208,7 @@
     ]
   },
   "yaye-arbegona": {
+    "image": "img/beans/yaye-arbegona.svg",
     "name": "Ethiopia Sidama Yaye Arbegona Washed",
     "full": "Ethiopia, Sidama, Arbegona, Yaye, Ethiopian Landrace, Washed",
     "origin": "Ethiopia",
@@ -202,9 +221,12 @@
     "source": "Commercial",
     "roaster": "SEY Coffee",
     "bagNotes": ["Watermelon", "Floral", "Berry"],
+    "roasterNotes": "In the cup we find watermelon, a lovely florality, and berries.",
+    "bagNotesSource": "SEY Yaye Arbegona card, transcribed from the supplied photograph.",
     "match": []
   },
   "huila-decaf": {
+    "image": "img/beans/huila-decaf.svg",
     "name": "Colombia Huila San Agustin Washed Decaf",
     "full": "Colombia, Huila, San Agustin, Castillo / Colombia / Caturra, Washed, Sugarcane EA Decaf",
     "origin": "Colombia",
@@ -217,9 +239,12 @@
     "source": "Commercial",
     "roaster": "SEY Coffee",
     "bagNotes": ["Orange marmalade", "Dark chocolate", "Strawberry"],
+    "roasterNotes": "In the cup we find a sweet and balanced profile of orange marmalade, dark chocolate, and strawberry.",
+    "bagNotesSource": "SEY Huila Decaf card, transcribed from the supplied photograph.",
     "match": []
   },
   "huakui": {
+    "image": "img/beans/huakui.svg",
     "name": "Ethiopia Guji Hambella Natural",
     "full": "Ethiopia, Guji, Hambella, Heirloom, Natural",
     "origin": "Ethiopia",

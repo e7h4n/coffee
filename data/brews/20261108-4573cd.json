@@ -6,6 +6,7 @@
   "manual": true,
   "bean": {
     "id": "eltambo",
+    "image": "img/beans/eltambo.svg",
     "name": "Colombia El Tambo Chiroso Washed",
     "full": "Colombia, El Tambo, Daniel Caro Lopez, Chiroso, Washed",
     "origin": "Colombia",
@@ -15,7 +16,14 @@
     "process": "Washed",
     "source": "Commercial",
     "roaster": "SEY Coffee",
-    "roastNote": "Roasted in the first week of October 2026"
+    "roastNote": "Roasted in the first week of October 2026",
+    "bagNotes": [
+      "Lychee",
+      "Oolong",
+      "Mango"
+    ],
+    "roasterNotes": "Daniel Caro's last harvest of the season is a lovely end to an exceptional year. In the cup we find lychee, oolong, and mango.",
+    "bagNotesSource": "SEY El Tambo — End of Season card, transcribed from the supplied photograph."
   },
   "roast": null,
   "batch": "Roasted early Oct",

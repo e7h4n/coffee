@@ -6,6 +6,7 @@
   "manual": false,
   "bean": {
     "id": "aokka",
+    "image": "img/beans/aokka.svg",
     "name": "Brazil Sao Antonio Natural",
     "full": "Brazil, Sao Antonio, Mundo Novo / Catuai / Catucai, Natural",
     "origin": "Brazil",

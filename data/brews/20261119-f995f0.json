@@ -6,6 +6,7 @@
   "manual": false,
   "bean": {
     "id": "huila-decaf",
+    "image": "img/beans/huila-decaf.svg",
     "name": "Colombia Huila San Agustin Washed Decaf",
     "full": "Colombia, Huila, San Agustin, Castillo / Colombia / Caturra, Washed, Sugarcane EA Decaf",
     "origin": "Colombia",
@@ -21,7 +22,9 @@
       "Orange marmalade",
       "Dark chocolate",
       "Strawberry"
-    ]
+    ],
+    "roasterNotes": "In the cup we find a sweet and balanced profile of orange marmalade, dark chocolate, and strawberry.",
+    "bagNotesSource": "SEY Huila Decaf card, transcribed from the supplied photograph."
   },
   "roast": null,
   "batch": null,
