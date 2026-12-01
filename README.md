@@ -65,6 +65,7 @@ The site has a page for every coffee (`#/beans`) and every brewer (`#/brewers`),
 | `brewer` | Confirmed actual brewer code from `catalog/brewers.json`, overriding a mislabeled watch record without changing the raw source |
 | `formula` | Set to `beverage` only for a confirmed formula correction; recalculates EY as TDS (%) × beverage mass / dose, rounded to two decimals. Missing TDS or invalid/missing mass leaves EY `null`. Other records retain source EY. |
 | `grinder`, `grind` | `C40` or `MAVO` (Phantox Pro), and the setting |
+| `beverage` | Confirmed corrected beverage mass in grams (or `null` to suppress an invalid measurement). Does not alter source files; explicit beverage-formula corrections use this effective mass. |
 | `time` | Confirmed actual finish in seconds; overrides duration and crops chart, thumbnail and public CSV before smoothing. Source measurements and Dropbox files remain unchanged. |
 | `valve` | Valve-open time in seconds, when the record does not have it |
 | `rating` | `liked`, `ok` or `disliked` |

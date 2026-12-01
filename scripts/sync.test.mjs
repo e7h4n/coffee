@@ -48,7 +48,7 @@ test('confirmed early finish crops all curve outputs before smoothing', () => {
   try {
     for (const d of ['scripts', 'catalog', 'raw', 'data']) fs.mkdirSync(path.join(root, d));
     fs.copyFileSync(fileURLToPath(new URL('./sync.mjs', import.meta.url)), path.join(root, 'scripts/sync.mjs'));
-    const catalogs = { beans: {}, brews: { brews: { 'session-1': { time: 180 } } }, brewers: { Switch: { formula: 'immersion' } }, gear: {}, roasts: { roasts: {} } };
+    const catalogs = { beans: {}, brews: { brews: { 'session-1': { time: 180, beverage: 211.2 } } }, brewers: { Switch: { formula: 'immersion' } }, gear: {}, roasts: { roasts: {} } };
     for (const [name, data] of Object.entries(catalogs)) fs.writeFileSync(path.join(root, 'catalog', name + '.json'), JSON.stringify(data));
     const record = { id: 'test-session-1', created_at: '2026-12-01T00:57:54Z', status: 'complete', brewer: 'Switch', dose_g: 15, water_ml: 252.4, beverage_g: 201.5, tds_percent: 1.14, extraction_percent: 19.45, elapsed_ms: 216726, probe_trace: {} };
     fs.writeFileSync(path.join(root, 'raw/brew-test.json'), JSON.stringify(record));
@@ -58,7 +58,8 @@ test('confirmed early finish crops all curve outputs before smoothing', () => {
     execFileSync(process.execPath, [path.join(root, 'scripts/sync.mjs')]);
     const { brews: [b] } = JSON.parse(fs.readFileSync(path.join(root, 'data/index.json')));
     assert.equal(b.time, 180);
-    assert.equal(b.beverage, 201.5);
+    assert.equal(b.beverage, 211.2);
+    assert.equal(JSON.parse(fs.readFileSync(path.join(root, 'raw/brew-test.json'))).beverage_g, 201.5);
     assert.equal(b.ey, 19.45);
     assert.equal(b.peak, 76);
     const trace = JSON.parse(fs.readFileSync(path.join(root, 'data/traces', b.slug + '.json')));

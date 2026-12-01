@@ -185,18 +185,20 @@ for (const f of files) {
   if (r.probe_trace && fs.existsSync(tracePath)) trace = parseTrace(tracePath, elapsedMs, hasTimeOverride);
   let valve = r.drain_start_ms && r.drain_start_ms >= 20000 ? r1(r.drain_start_ms / 1000) : null;
   if (cur.valve != null) valve = cur.valve;
+  const beverage = cur.beverage === null || sid === 'manual-20261109-darkrider' ? null
+    : Number.isFinite(cur.beverage) && cur.beverage >= 0 ? cur.beverage : r.beverage_g;
   const brew = {
     slug, date: day, _order: order,
     brewer, scales: r.scales || 1, manual: r.id.startsWith('manual-'),
     bean, roast: rz ? roast : null, batch: rz ? rz.label : cur.batch ?? sca.batch ?? null, roastDate, rest: roastDate ? dayDiff(roastDate, day) : null,
     grinder: cur.grinder ?? grinderOf(notes), grind: cur.grind ?? grindOf(notes),
-    dose: r.dose_g, water: r.water_ml, beverage: cur.beverage === null || sid === 'manual-20261109-darkrider' ? null : r.beverage_g,
+    dose: r.dose_g, water: r.water_ml, beverage,
     ratio: r.brew_ratio, tds: r.tds_percent ?? null,
     // Explicit curated beverage corrections must recalculate EY, not reuse
     // a watch value produced with a different extraction formula.
     ey: r.tds_percent == null ? null : cur.formula === 'beverage'
-      ? (Number.isFinite(r.tds_percent) && Number.isFinite(r.beverage_g) && r.beverage_g > 0 && Number.isFinite(r.dose_g) && r.dose_g > 0
-        ? Math.round(r.tds_percent * r.beverage_g / r.dose_g * 100) / 100 : null)
+      ? (Number.isFinite(r.tds_percent) && Number.isFinite(beverage) && beverage > 0 && Number.isFinite(r.dose_g) && r.dose_g > 0
+        ? Math.round(r.tds_percent * beverage / r.dose_g * 100) / 100 : null)
       : r.extraction_percent ?? null,
     formula: cur.formula ?? (r.extraction_formula || (brewers[brewer]?.formula ?? (['Hoop', 'V60'].includes(brewer) ? 'beverage' : 'immersion'))),
     time: elapsed, valve, peak: trace ? trace.peak : null,
