@@ -17,7 +17,10 @@
     "type": "One-piece immersion dripper with a valve",
     "formula": "immersion",
     "method": "Close the valve to steep, then open it to drain.",
-    "notes": "Identified by the user as the one-piece Alpha Switch; kept separate from the V60 Neo Switch."
+    "notes": "Identified by the user as the one-piece Alpha Switch; kept separate from the V60 Neo Switch.",
+    "image": "img/gear/brewer-switch-alpha.jpg",
+    "imageCredit": "Hario",
+    "imageSource": "https://www.hario-usa.com/products/alpha-ceramic-switch-immerssion-coffee-dripper"
   },
   "Hoop": {
     "name": "Ceado Hoop",
@@ -35,14 +38,20 @@
     "type": "Valved dripper for immersion and percolation",
     "formula": "beverage",
     "method": "Steep with the valve closed for the first stage, then open the valve for the second-stage percolation.",
-    "notes": "Reported EY uses measured beverage mass and final TDS; it does not estimate dissolved solids retained in the grounds."
+    "notes": "Reported EY uses measured beverage mass and final TDS; it does not estimate dissolved solids retained in the grounds.",
+    "image": "img/gear/brewer-pulsar-mini.jpg",
+    "imageCredit": "NextLevel",
+    "imageSource": "https://nextlevelbrewer.com/shop/pulsar-mini/"
   },
   "StaggX": {
     "name": "Fellow Stagg [X]",
     "maker": "Fellow",
     "type": "Flat-bottom percolation",
     "formula": "beverage",
-    "method": "Pour-over through a flat-bottom filter."
+    "method": "Pour-over through a flat-bottom filter.",
+    "image": "img/gear/brewer-stagg-x.jpg",
+    "imageCredit": "Fellow",
+    "imageSource": "https://fellowproducts.com/products/staggdripper"
   },
   "V60": {
     "name": "Hario V60 (ceramic)",
