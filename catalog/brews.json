@@ -1,13 +1,22 @@
 {
  "_doc": "Curated public fields per brew, keyed by the record id without the device prefix. See README for the field contract.",
  "brews": {
+  "d93c73112f456994-3": {
+   "bean": "syrina",
+   "note": "Quite sour, with a little bitterness and astringency."
+  },
   "d93c73112f456994-2": {
    "roast": "2026-11-06-gotiti-4",
-   "brewer": "Switch"
+   "brewer": "Switch",
+   "note": "A little sour and not very sweet."
   },
   "d93c73112f456994-1": {
    "bean": "huellas-de-jaguar-gesha",
-   "brewer": "Switch"
+   "brewer": "Switch",
+   "rating": "liked",
+   "flavor": ["Tea"],
+   "note": "Enjoyable overall, with balanced sweetness and acidity and a tea-like aftertaste.",
+   "method": "Accidentally added about 30 g more water than intended."
   },
   "ce66b17bbdfb863b-1": {
    "bean": "huellas-de-jaguar-gesha",

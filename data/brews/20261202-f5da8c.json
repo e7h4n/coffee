@@ -42,12 +42,14 @@
   "time": 186,
   "valve": 120.8,
   "peak": 85.9,
-  "rating": null,
-  "flavor": [],
+  "rating": "liked",
+  "flavor": [
+    "Tea"
+  ],
   "tastes": [],
   "mouthfeel": [],
-  "note": null,
-  "method": null,
+  "note": "Enjoyable overall, with balanced sweetness and acidity and a tea-like aftertaste.",
+  "method": "Accidentally added about 30 g more water than intended.",
   "correction": null,
   "hasTrace": true,
   "cup": 1
