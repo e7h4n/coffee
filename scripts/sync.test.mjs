@@ -110,5 +110,14 @@ test('finished brews do not require TDS; unfinished sessions stay private', () =
     }
     const csv = fs.readFileSync(path.join(root, 'data/brews.csv'), 'utf8').trim().split('\n');
     for (const row of csv.slice(2)) assert.deepEqual(row.split(',').slice(11, 13), ['', '']);
+
+    // A confirmed accidental recording stays excluded even with its raw file present.
+    fs.writeFileSync(path.join(root, 'catalog/brews.json'), JSON.stringify({ brews: { 'session-2': { exclude: true } } }));
+    execFileSync(process.execPath, [path.join(root, 'scripts/sync.mjs')]);
+    const updated = JSON.parse(fs.readFileSync(path.join(root, 'data/index.json'))).brews;
+    assert.deepEqual(updated.map(b => b.slug), [brews[0].slug, brews[2].slug, brews[3].slug]);
+    assert.deepEqual(updated.map(b => b.cup), [1, 2, 3]);
+    assert.ok(!fs.existsSync(path.join(root, 'data/brews', brews[1].slug + '.json')));
+    assert.ok(fs.existsSync(path.join(root, 'raw/brew-1.json')));
   } finally { fs.rmSync(root, { recursive: true, force: true }); }
 });

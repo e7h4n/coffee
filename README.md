@@ -32,7 +32,7 @@ Only normalized, curated fields: the brew date and its cup number that day (no c
 | `data/csv/<slug>.csv` | Raw 10 Hz curve for the brew window: `t_s, weight_g, probe_c[, out_g]` |
 | `data/brews.csv` | One row per brew, for spreadsheets |
 
-TDS measurement is optional. Finished records with status `complete` or `awaiting_tds` are published; active or aborted sessions are not. Unmeasured TDS and extraction yield remain `null` (shown as missing, never as zero), and do not contribute to measured-TDS/yield statistics. The source status is not changed.
+TDS measurement is optional. The sync publishes finished records with status `complete` or `awaiting_tds` unless explicitly excluded in the catalog. It skips active and aborted sessions. Unmeasured TDS and extraction yield remain `null` and do not contribute to measured-TDS/yield statistics. The source status is not changed.
 
 Extraction yield uses the immersion formula for the Hario Switch (`TDS / (1 - TDS) × water / dose`) and the beverage formula for the Hoop and V60 (`TDS × beverage / dose`).
 
@@ -72,6 +72,7 @@ Pages avoid subtitles, tutorial paragraphs and repeated metadata. Bean artwork i
 
 | Field | Meaning |
 | --- | --- |
+| `exclude` | Set to `true` for a confirmed accidental recording. Sync omits it from all public outputs and cup numbering while retaining the source file. |
 | `roast` | Roast batch id in `catalog/roasts.json`; sets the bean, batch label and roast date |
 | `bean`, `batch`, `roastDate` | For coffees without a roast batch: key in `catalog/beans.json`, a free-text batch label and the roast date (`YYYY-MM-DD`) |
 | `brewer` | Confirmed actual brewer code from `catalog/brewers.json`, overriding a mislabeled watch record without changing the raw source |

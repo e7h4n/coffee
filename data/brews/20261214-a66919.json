@@ -4,7 +4,28 @@
   "brewer": "Switch",
   "scales": 2,
   "manual": false,
-  "bean": null,
+  "bean": {
+    "id": "huellas-de-jaguar-gesha",
+    "image": "img/beans/huellas-de-jaguar-gesha.svg",
+    "name": "Bolivia Caranavi Huellas de Jaguar Gesha Washed",
+    "full": "Bolivia, Karutani, Caranavi, Huellas de Jaguar, Juan Jose Machicado, Gesha, Traditionally Washed",
+    "origin": "Bolivia",
+    "region": "Karutani, Caranavi",
+    "producer": "Juan Jose Machicado",
+    "variety": "Gesha",
+    "process": "Washed",
+    "processNote": "Traditionally washed, as stated on the bag.",
+    "source": "Commercial",
+    "roaster": "Saint Frank Coffee",
+    "bagNotes": [
+      "Clementine",
+      "Peach",
+      "Jasmine",
+      "Earl Grey tea"
+    ],
+    "roasterNotes": "Juicy clementine citrus and peach lead to notes of jasmine and Earl Grey tea.",
+    "bagNotesSource": "Saint Frank bag label, transcribed from the supplied photograph."
+  },
   "roast": null,
   "batch": null,
   "roastDate": null,
@@ -29,5 +50,5 @@
   "method": null,
   "correction": null,
   "hasTrace": true,
-  "cup": 2
+  "cup": 1
 }

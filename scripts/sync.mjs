@@ -165,6 +165,7 @@ for (const f of files) {
   if (!['complete', 'awaiting_tds'].includes(r.status)) continue;
   const sid = shortId(r.id);
   const cur = curated[sid] || {};
+  if (cur.exclude === true) continue;
   const notes = r.notes && typeof r.notes === 'object' ? r.notes : {};
   const brewer = cur.brewer ?? r.brewer;
   const sca = notes.sca && typeof notes.sca === 'object' ? notes.sca : {};
