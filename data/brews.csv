@@ -73,3 +73,6 @@ slug,date,cup,bean,brewer,grinder,grind,dose_g,water_g,beverage_g,ratio,tds_perc
 20261205-b871da,2026-12-05,2,,Switch,,,15,270.4,232.2,18,1.03,18.79,immersion,193,,,,,,
 20261213-6a7e2e,2026-12-13,1,,Switch,,,15,253,218,16.9,1.1,18.76,immersion,194,125.7,,,,,
 20261214-a66919,2026-12-14,1,Bolivia Caranavi Huellas de Jaguar Gesha Washed,Switch,,,15,253,219.5,16.9,0.92,15.66,immersion,171,121.1,,,,,
+20261215-be7f85,2026-12-15,1,,Switch,,,15,254.8,219.6,17,1.04,17.94,immersion,181,120.9,,,,,
+20261215-13ebc6,2026-12-15,2,,Switch,,,15,252.8,216.3,16.9,,,immersion,171,,,,,,
+20261215-89e40b,2026-12-15,3,,Switch,,,15,252.4,217,16.8,,,immersion,221,120.9,,,,,
