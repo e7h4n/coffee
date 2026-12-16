@@ -1,6 +1,10 @@
 {
  "_doc": "Curated public fields per brew, keyed by the record id without the device prefix. See README for the field contract.",
  "brews": {
+  "5123af5867950ae9-1": {
+   "correction": "Unreliable probe readings, including subzero values, are omitted from this cup. Water and beverage weights are unchanged.",
+   "bean": "huellas-de-jaguar-gesha"
+  },
   "9538f6aa74ca142d-2": {
    "bean": "huellas-de-jaguar-gesha"
   },
