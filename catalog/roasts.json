@@ -301,6 +301,17 @@
    "colorWhole": 72.9,
    "colorGround": 100.1,
    "note": "Curve A: shorter, faster development. Cupped right after roasting: thinner, a little bitter."
+  },
+  "2027-01-02-huakui-b": {
+   "bean": "huakui",
+   "label": "Guji Hambella Jan 2",
+   "short": "Jan 2",
+   "curveName": "Guji Hambella B 150g",
+   "date": "2027-01-02",
+   "machine": "Cardputer Roast on a DIY fluid-bed",
+   "log": "cardputer/Roast Logs/20270102-014259",
+   "green": 200,
+   "note": "200 g on curve B (the log recorded 150 g green by mistake)."
   }
  }
 }

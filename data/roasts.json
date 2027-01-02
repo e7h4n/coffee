@@ -643,5 +643,41 @@
     "note": "Curve A: shorter, faster development. Cupped right after roasting: thinner, a little bitter.",
     "image": null,
     "curveSource": "log"
+  },
+  {
+    "id": "2027-01-02-huakui-b",
+    "bean": "huakui",
+    "label": "Guji Hambella Jan 2",
+    "short": "Jan 2",
+    "date": "2027-01-02",
+    "machine": "Cardputer Roast on a DIY fluid-bed",
+    "curveName": "Guji Hambella B 150g",
+    "green": 200,
+    "roasted": 173,
+    "lossPct": 13.5,
+    "dry": {
+      "t": 305,
+      "bt": 184.6
+    },
+    "fc": {
+      "t": 386,
+      "bt": 201
+    },
+    "fcEnd": null,
+    "drop": {
+      "t": 436,
+      "bt": 206
+    },
+    "devS": 50,
+    "devPct": 11.5,
+    "deltaT": 5,
+    "rorAtFc": 6.6,
+    "maxHeat": 82.8,
+    "colorWhole": null,
+    "colorGround": null,
+    "colorNote": null,
+    "note": "200 g on curve B (the log recorded 150 g green by mistake).",
+    "image": null,
+    "curveSource": "log"
   }
 ]
